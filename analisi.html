@@ -23,8 +23,6 @@
   label{display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
   input,select{font:inherit;font-weight:400;padding:.6rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink)}
   input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-  #rubrica{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.4rem;box-shadow:var(--shadow);margin-bottom:1rem}
-  #rubrica label{flex:1 1 220px}#rubrica button{padding:.6rem 1rem;font-size:.9rem}#rubrica .hint{flex-basis:100%;margin:.2rem 0 0}
   .wide{grid-column:1/-1}
   details.coord{grid-column:1/-1;font-size:.85rem;color:var(--ink-soft)}
   details.coord .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:.7rem}
@@ -79,17 +77,6 @@
   <a class="back" href="index.html">← Torna alla home</a>
 </header>
 <main>
-  <section id="rubrica" aria-label="Persone salvate">
-    <label>Persone salvate
-      <select id="persone"><option value="">— nessuna selezionata —</option></select></label>
-    <button class="sec" id="p-carica" type="button">Carica nel modulo</button>
-    <button class="sec" id="p-salva" type="button">Salva / aggiorna (usa il campo Nome)</button>
-    <button class="sec" id="p-elimina" type="button">Elimina</button>
-    <button class="sec" id="p-esporta" type="button">Esporta</button>
-    <button class="sec" id="p-importa" type="button">Importa</button>
-    <input type="file" id="p-file" accept="application/json" hidden>
-    <p class="hint" id="p-msg">I dati restano solo in questo browser, su questo dispositivo: non vengono inviati né salvati sul sito. Per portarli altrove usa Esporta e Importa.</p>
-  </section>
   <form id="f" autocomplete="off">
     <label>Nome (facoltativo)<input name="nome" maxlength="80"></label>
     <label>Data di nascita<input type="date" name="data" required min="1800-01-01" max="2100-12-31"></label>
@@ -169,29 +156,6 @@ function mostra(j){
     if(h.tagName==='H2' || h.closest('article')) toc.appendChild(a)});
   $('#layout').style.display='grid'; $('#azioni').style.display='flex'; $('#riep').scrollIntoView({behavior:'smooth'});
 }
-// ---- persone salvate (solo localStorage)
-const KEY='jv_persone', CAMPI=['nome','data','ora','luogo','carta','ayanamsha','nodo','lat','lon','tz'];
-const leggi=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}};
-const scrivi=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(_){msg('Il browser non permette di salvare (navigazione privata?). Usa Esporta.',1);return false}};
-const msg=(t,err)=>{const m=$('#p-msg');m.textContent=t;m.style.color=err?'#b1503a':''};
-function aggiorna(sel){const o=leggi(), s=$('#persone'); s.length=1;
-  Object.keys(o).sort((a,b)=>a.localeCompare(b,'it')).forEach(n=>{const op=document.createElement('option');op.value=n;op.textContent=n+' — '+o[n].data;s.appendChild(op)}); if(sel) s.value=sel}
-$('#p-salva').onclick=()=>{const f=$('#f'), d=Object.fromEntries(CAMPI.map(c=>[c,(f.elements[c]?.value||'').trim()]));
-  if(!d.nome) return msg('Scrivi un nome nel campo «Nome» per salvare la persona.',1);
-  if(!d.data||!d.ora||!d.luogo&&!d.lat) return msg('Compila data, ora e luogo prima di salvare.',1);
-  const o=leggi(), esiste=d.nome in o; o[d.nome]=d; if(scrivi(o)){aggiorna(d.nome);msg((esiste?'Aggiornata: ':'Salvata: ')+d.nome+'.')}};
-$('#p-carica').onclick=()=>{const n=$('#persone').value; if(!n) return msg('Scegli una persona dall\'elenco.',1);
-  const d=leggi()[n]; if(!d) return; CAMPI.forEach(c=>{if($('#f').elements[c]) $('#f').elements[c].value=d[c]||''}); msg('Caricata: '+n+'. Premi «Calcola l\'analisi».')};
-$('#p-elimina').onclick=()=>{const n=$('#persone').value; if(!n) return msg('Scegli una persona da eliminare.',1);
-  const o=leggi(); delete o[n]; if(scrivi(o)){aggiorna();msg('Eliminata: '+n+'.')}};
-$('#p-esporta').onclick=()=>{const o=leggi(); if(!Object.keys(o).length) return msg('Non ci sono persone da esportare.',1);
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='persone_jyotish.json';a.click()};
-$('#p-importa').onclick=()=>$('#p-file').click();
-$('#p-file').onchange=async e=>{const f=e.target.files[0]; if(!f) return;
-  try{const n=JSON.parse(await f.text()), o=leggi(); let k=0;
-    for(const [nome,d] of Object.entries(n)){ if(d&&typeof d==='object'&&d.data&&d.ora){o[nome]=Object.fromEntries(CAMPI.map(c=>[c,String(d[c]??'').slice(0,80)]));k++} }
-    if(scrivi(o)){aggiorna();msg('Importate '+k+' persone.')}}catch(_){msg('File non valido.',1)} e.target.value=''};
-aggiorna();
 $('#stampa').onclick=()=>window.print();
 $('#scarica').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='rashi-chakra_'+(ultimo.data||'tema')+'.md';a.click()};
 </script>
