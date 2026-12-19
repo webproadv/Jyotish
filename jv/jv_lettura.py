@@ -148,7 +148,7 @@ def lettura_casa(C, n, calc0=None):
     tag = []
     if n in R.KENDRA: tag.append('kendra')
     if n in R.DUSTHANA: tag.append('dusthāna (casa da oltrepassare)')
-    out = [f"### {n}ª casa — {seg} (cosignificatore: {nat}) — {R.CASE[n]['sanscrito']}\n"]
+    out = [f"### {n}ª casa — {seg} (cosignificatore: {nat})" + (f" — {R.CASE[n]['sanscrito']}" if R.CASE[n].get('sanscrito') not in (None, '', '—') else '') + "\n"]
     out.append(f"*{R.CASE[n]['significato']}.* Gruppo {R.GRUPPO[n]}{(' · ' + ', '.join(tag)) if tag else ''}.\n")
     out.append(f"La casa si legge con due significatori: il segno in cui cade ({seg}) e il segno naturale ({nat}), «perché la prima casa è sempre legata ad Ariete, la seconda al Toro e così via» (L42).\n")
     # -------- occupanti
@@ -171,7 +171,7 @@ def lettura_casa(C, n, calc0=None):
                 parti.append(f"la {ordinale(h)} ({C.segno_casa(h)}; {breve(h)}; {'vi stanno ' + lista(o) if o else 'vuota'})")
             altre = [h for h in gov if h != n]
             chiusa = f" Governa anche la {ordinale(n)}: la casa si regge in parte su ciò che lo abita." if n in gov else ''
-            if altre: out.append(f"  - Governa {lista(parti)}: collega la {ordinale(n)} casa {'a questa casa' if len(altre)==1 else 'a queste case'}, perché ciò che accade a {p} si riflette su di esse (L47).{chiusa}")
+            if altre: out.append(f"  - Governa {lista(parti)}: collega la {ordinale(n)} casa {'a questa casa' if len(altre)==1 else 'a queste case'}, perché ciò che accade a {p} si riflette {'su di essa' if len(altre)==1 else 'su di esse'} (L47).{chiusa}")
             else: out.append(f"  - Governa solo {lista(parti)}: sta nella casa che governa.")
         elif p not in ('Rahu', 'Ketu'):
             out.append(f"  - Non governa segni del tema: agisce soprattutto per la casa in cui sta.")
