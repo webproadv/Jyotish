@@ -1,0 +1,101 @@
+[
+ {
+  "id": "T001",
+  "title": "Tema didattico L47 (personaggio pubblico, anonimizzato)",
+  "ayanamsa": "0° Sagittario (Centro Galattico)",
+  "ascendant": "leone",
+  "planets": {
+   "sole": {
+    "sign": "leone"
+   },
+   "mercurio": {
+    "sign": "leone",
+    "status": "RC"
+   },
+   "urano": {
+    "sign": "leone"
+   },
+   "plutone": {
+    "sign": "leone"
+   },
+   "nettuno": {
+    "sign": "bilancia"
+   },
+   "ketu": {
+    "sign": "sagittario"
+   },
+   "saturno": {
+    "sign": "acquario",
+    "status": "R"
+   },
+   "giove": {
+    "sign": "ariete",
+    "deg": 29
+   },
+   "luna": {
+    "sign": "gemelli",
+    "deg": 19.98
+   },
+   "rahu": {
+    "sign": "gemelli"
+   },
+   "marte": {
+    "sign": "gemelli",
+    "deg": 25
+   },
+   "venere": {
+    "sign": "gemelli",
+    "deg": 27
+   }
+  },
+  "expected_houses": {
+   "1": "leone",
+   "2": "vergine",
+   "3": "bilancia",
+   "4": "scorpione",
+   "5": "sagittario",
+   "6": "capricorno",
+   "7": "acquario",
+   "8": "pesci",
+   "9": "ariete",
+   "10": "toro",
+   "11": "gemelli",
+   "12": "cancro"
+  },
+  "expected_planet_house": {
+   "sole": 1,
+   "mercurio": 1,
+   "urano": 1,
+   "plutone": 1,
+   "nettuno": 3,
+   "ketu": 5,
+   "saturno": 7,
+   "giove": 9,
+   "luna": 11,
+   "rahu": 11,
+   "marte": 11,
+   "venere": 11
+  },
+  "expected_flags": [
+   "Kuja-doṣa (Saturno in 7ª)",
+   "Eclissi lunare (Luna+Rahu in 11ª)",
+   "Mercurio RC",
+   "Saturno R in domicilio",
+   "Ketu in 5ª",
+   "Ātma-kāraka Giove 29°",
+   "Nakṣatra Luna: Ardra (Rahu, Giove)"
+  ],
+  "expected_final_lord_example": "Venere → Bilancia (3ª, con Nettuno) → Pesci (8ª) → Plutone (signore finale 8ª, in 1ª)",
+  "src": [
+   "L47"
+  ]
+ },
+ {
+  "id": "T002",
+  "title": "Trasformazione tropicale → siderale (stesso tema)",
+  "note": "Con zodiaco tropicale tutti i segni dell'esempio T001 slittano di +1 (Leone→Vergine, Gemelli→Cancro, Ariete→Toro).",
+  "src": [
+   "L47"
+  ]
+ }
+]
