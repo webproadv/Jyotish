@@ -3,7 +3,9 @@ import sys, os, json, datetime as dt
 from http.server import BaseHTTPRequestHandler
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'jv'))
 from jv_calc import calcola, trova_luogo
-from jv_report import rapporto
+from jv_report import rapporto, dati_grafico
+from jv_calc import calc_navamsha
+from jv_analyze import carta_da_calcolo
 
 def _risposta(h, code, obj):
     b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
@@ -16,6 +18,8 @@ def esegui(d):
     dt.datetime.strptime(data, '%Y-%m-%d'); dt.datetime.strptime(ora[:5], '%H:%M')
     ay = d.get('ayanamsha') or 'centro_galattico'
     if ay not in ('centro_galattico', 'lahiri'): raise ValueError('Ayanāṃśa non valida.')
+    carta = d.get('carta') or 'rashi'
+    if carta not in ('rashi', 'navamsha'): raise ValueError('Carta non valida.')
     nodo = d.get('nodo') or 'medio'
     if nodo not in ('medio', 'vero'): raise ValueError('Nodo non valido.')
     if d.get('lat') not in (None, '') and d.get('lon') not in (None, '') and d.get('tz'):
@@ -28,13 +32,14 @@ def esegui(d):
         c = cand[0]; lat, lon, tz, luogo = c['lat'], c['lon'], c['tz'], f"{c['nome']} ({c['paese']})"
     c = calcola(data, ora, lat, lon, tz, ayanamsha=ay, nodo=nodo)
     nome = (d.get('nome') or '').strip()
-    md, A, A9, dasha = rapporto(c, dasha_rif=dt.datetime.utcnow(), titolo='Rāśi-chakra: analisi completa',
+    md, A, A9, dasha = rapporto(c, dasha_rif=dt.datetime.utcnow(), carta=carta,
                                 nome=(nome + ' — ' if nome else '') + f"nato il {data} alle {ora}, {luogo}")
     P = c['punti']
+    graf = dati_grafico(carta_da_calcolo(calc_navamsha(c) if carta == 'navamsha' else c), 'Navāṃśa (D9)' if carta == 'navamsha' else 'Rāśi (D1)')
     ris = dict(luogo=luogo, ascendente=f"{P['Ascendente']['segno_nome']} {P['Ascendente']['gradi_dms']}",
                luna=f"{P['Luna']['segno_nome']} {P['Luna']['gradi_dms']} · {P['Luna']['nakshatra']}",
                sole=f"{P['Sole']['segno_nome']} {P['Sole']['gradi_dms']}", ayanamsha=c['input']['ayanamsha'])
-    return dict(ok=True, markdown=md, riepilogo=ris)
+    return dict(ok=True, markdown=md, riepilogo=ris, grafico=graf)
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):

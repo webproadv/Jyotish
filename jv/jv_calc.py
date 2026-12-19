@@ -97,17 +97,13 @@ def calcola(data, ora, lat, lon, tzname=None, ayanamsha=DEFAULT_AYANAMSHA, nodo=
     pos['Ketu'] = dict(lon=(r[0]+180)%360, vel=r[3], lat=0.0)
     cusps, ascmc = swe.houses_ex(jd, lat, lon, b'W', swe.FLG_SIDEREAL | swe.FLG_MOSEPH)
     asc = ascmc[0]
-    # retrogradazione: R (velocità<0); RC = appena tornato diretto (era retrogrado entro 10 giorni, secondo la notazione del docente)
+    # retrogradazione: R se la velocità è negativa (la sigla «RC» del docente non è riprodotta: vedi validazione)
     for p in pos:
         v = pos[p]['vel']
         stato = ''
         if p in ('Rahu','Ketu'): stato = 'R(nodo)'
         elif p in ('Sole','Luna'): stato=''
         elif v < 0: stato = 'R'
-        else:
-            for dd in (3,6,10):
-                r2,_ = swe.calc_ut(jd-dd, _SWE[p], flags)
-                if r2[3] < 0: stato='RC'; break
         pos[p]['stato'] = stato
     pt = {}
     allp = dict(pos); allp['Ascendente'] = dict(lon=asc, vel=0, lat=0, stato='')
@@ -120,6 +116,21 @@ def calcola(data, ora, lat, lon, tzname=None, ayanamsha=DEFAULT_AYANAMSHA, nodo=
     for p,d in pt.items(): d['casa'] = (d['segno']-lagna) % 12 + 1
     return dict(input=dict(data=data, ora=ora, lat=lat, lon=lon, tz=tzdesc, utc=utc.isoformat(sep=' '), jd=jd, ayanamsha=nome_ay, ayanamsha_gradi=ay, nodo=nodo),
                 punti=pt, lagna=lagna)
+
+def calc_navamsha(calc):
+    """Copia del calcolo in cui segni, gradi e case sono quelli del Navāṃśa (D9). Nakṣatra e pāda restano quelli del Rāśi."""
+    import copy
+    c = copy.deepcopy(calc); pt = c['punti']
+    for p, d in pt.items():
+        L = d['lon']; sub = (L % 30) % (30/9) * 9
+        n9 = d['d9']; lon9 = n9*30 + sub
+        d['segno_rashi'] = d['segno']; d['rashi_nome'] = d['segno_nome']
+        d['lon'] = lon9; d['segno'] = n9; d['segno_nome'] = SEGNI[n9]; d['gradi'] = lon9 % 30; d['gradi_dms'] = dms(lon9 % 30)
+        d['d9_nome'] = d['rashi_nome']
+    lag = pt['Ascendente']['segno']
+    for p, d in pt.items(): d['casa'] = (d['segno']-lag) % 12 + 1
+    c['lagna'] = lag
+    return c
 
 if __name__=='__main__':
     import json,sys
