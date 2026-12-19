@@ -1,7 +1,7 @@
 """Generatore del rapporto (Markdown → DOCX) dal calcolo + analisi."""
 import datetime as dt, os, subprocess, tempfile
 import swisseph as swe
-from jv_calc import SEGNI, PIANETI, NAKSHATRA, NAK_LORD, DASHA_YEARS, dms
+from jv_calc import SEGNI, PIANETI, NAKSHATRA, NAK_LORD, DASHA_YEARS, dms, calc_navamsha
 import jv_rules as R
 from jv_analyze import ORDINE, CLASSICI, carta_da_calcolo, vimshottari, ordinale
 
@@ -54,14 +54,18 @@ def regole_attivate(C, A, calc):
     return out
 
 # ------------------------------------------------------------------ costruzione del documento
-def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra=''):
+def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta='rashi'):
+    d9m = (carta == 'navamsha')
+    calc0 = calc; P0 = calc0['punti']
+    if d9m: calc = calc_navamsha(calc0)
     C = carta_da_calcolo(calc); A = C.analisi()
-    C9 = carta_da_calcolo(calc, d9=True); A9 = C9.analisi()
-    dasha = vimshottari(calc, dasha_rif)
+    if d9m: C9 = A9 = None
+    else: C9 = carta_da_calcolo(calc, d9=True); A9 = C9.analisi()
+    dasha = vimshottari(calc0, dasha_rif)
     I = calc['input']; P = calc['punti']
     M = []
     ap = M.append
-    ap(f"# {titolo or 'Rāśi-chakra: analisi completa'}\n")
+    ap(f"# {titolo or ('Navāṃśa (D9): analisi completa' if d9m else 'Rāśi-chakra: analisi completa')}\n")
     if nome: ap(f"**{nome}**\n")
     ap(f"Data **{I['data']}**, ora locale **{I['ora']}**, coordinate **{I['lat']:.4f}° N, {I['lon']:.4f}° E**. Fuso: {I['tz']}. Tempo universale: {I['utc']}.\n")
     ap(f"Ayanāṃśa: **{I['ayanamsha']}** ({I['ayanamsha_gradi']:.4f}°). Nodo lunare: **{I['nodo']}**. Effemeridi: Swiss Ephemeris (modulo Moshier). Case a segno intero. Posizioni calcolate, non lette da un grafico.\n")
@@ -72,20 +76,22 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra=''):
     ap("Ogni conclusione ha i suoi **fattori** con il peso e la fonte. I livelli (forte, medio, debole, compromesso; sostenuta, mista, sotto pressione, compromessa) sono **riassunti indicativi** di una somma dichiarata: servono a capire dove guardare e **non sostituiscono la sintesi di un astrologo**. Il docente stesso avverte che non esiste una ricetta e che nessun fattore si legge da solo (L42).\n")
     ap("Pesi usati per i pianeti: domicilio +2, esaltazione +1, esilio −1, caduta −2, retrogrado −1, in dusthāna −1, in kendra +1, congiunzione con un malefico −2 (≤3°) o −1 (≤6°), con Giove/Luna +1, aspetto di un malefico −1 o di Giove/Luna +1 (BPHS), combustione −1 (BPHS), segno di un amico +1 o di un nemico −1, significatore naturale della casa in cui sta +1. Livello: ≥3 forte, 1–2 buono, 0 medio, −1 debole, ≤−2 compromesso. Per le case: occupanti, aspetti, forza dei signori (sia del segno in cui cade la casa sia del segno naturale), Kuja-doṣa e catena 2→4→8. Livello: ≥2 sostenuta, 1 discreta, 0/−1 mista, −2/−3 sotto pressione, ≤−4 compromessa.\n")
     # ---------------- 1. posizioni
-    ap("## 1. Posizioni (Rāśi-chakra e Navāṃśa)\n")
+    ap("## 1. Posizioni (" + ("Navāṃśa, con il Rāśi di riferimento" if d9m else "Rāśi-chakra e Navāṃśa") + ")\n")
+    if d9m: ap("Questa lettura tratta il **Navāṃśa (D9) come carta principale**: segni, gradi e case sono quelli del D9 (ogni segno è diviso in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto). Le regole di forza e di casa sono le stesse del Rāśi. Nakṣatra, pāda e daśā restano quelli del Rāśi, perché si calcolano sulla longitudine della Luna nel Rāśi. Il docente usa il Navāṃśa come lettura complementare: il suo ascendente («ascendente spirituale») orienta l'Ātman (L42), quindi va letto insieme al Rāśi e non al suo posto.\n")
     rows = []
     for p in ['Ascendente'] + ORDINE:
         d = P[p]; dg = R.dignita(p, d['segno_nome'])[0] if p != 'Ascendente' else ''
         rows.append([p, d['segno_nome'], d['gradi_dms'], d['casa'], f"{d['nakshatra']} {d['pada']}", stato_txt(d['stato']) if d['stato'] else '', dg if dg not in ('neutro','nd') else '', d['d9_nome'] + (' (vargottama)' if d['vargottama'] else '')])
-    ap(tab(['Punto', 'Segno', 'Gradi', 'Casa', 'Nakṣatra e pāda', 'Stato', 'Dignità (corso)', 'Navāṃśa (D9)'], rows))
-    ap(f"Segno solare **vedico** (siderale): **{SEGNI[P['Sole']['segno']]}**. Segno solare occidentale (tropicale): {segno_sole_tropicale(calc)}. Nel Jyotish il «segno» di una persona è quello dell'ascendente, poi la Luna, poi il Sole (L19, L42).\n")
+    ap(tab(['Punto', 'Segno', 'Gradi', 'Casa', 'Nakṣatra e pāda', 'Stato', 'Dignità (corso)', 'Rāśi (D1)' if d9m else 'Navāṃśa (D9)'], rows))
+    ap(f"Segno solare **vedico** (siderale, Rāśi): **{SEGNI[P0['Sole']['segno']]}**. Segno solare occidentale (tropicale): {segno_sole_tropicale(calc)}. Nel Jyotish il «segno» di una persona è quello dell'ascendente, poi la Luna, poi il Sole (L19, L42).\n")
     avvisi = []
     a = P['Ascendente']
     if a['gradi'] < 1 or a['gradi'] > 29: avvisi.append(f"L'ascendente è a {a['gradi_dms']} di {a['segno_nome']}: **cuspide di segno**, l'intero tema cambia con pochi minuti di differenza nell'ora.")
     elif a['gradi'] < 2 or a['gradi'] > 28: avvisi.append(f"L'ascendente è vicino al confine di segno ({a['gradi_dms']} di {a['segno_nome']}): controllare l'ora di nascita.")
-    ln = P['Luna']; amp = 360/27; fr = (ln['lon'] % amp)
-    if fr < 0.5 or amp - fr < 0.5: avvisi.append(f"La Luna è a {ln['gradi_dms']} {ln['segno_nome']}, a meno di mezzo grado dal confine tra due nakṣatra: **il nakṣatra e il daśā dipendono da pochi minuti d'ora**.")
-    for p in ORDINE:
+    if d9m: avvisi.append("Il Navāṃśa è molto sensibile all'ora: l'ascendente del D9 cambia segno ogni 13 minuti circa.")
+    ln = P['Luna']; l0 = P0['Luna']; amp = 360/27; fr = (l0['lon'] % amp)
+    if fr < 0.5 or amp - fr < 0.5: avvisi.append(f"La Luna è a {l0['gradi_dms']} {l0['segno_nome']}, a meno di mezzo grado dal confine tra due nakṣatra: **il nakṣatra e il daśā dipendono da pochi minuti d'ora**.")
+    for p in ([] if d9m else ORDINE):
         if P[p]['gradi'] < 0.5 or P[p]['gradi'] > 29.5: avvisi.append(f"{p} è a {P[p]['gradi_dms']} {P[p]['segno_nome']}: cuspide di segno.")
     if avvisi:
         ap("**Attenzioni sulla precisione**\n"); [ap(f'- {x}') for x in avvisi]; ap('')
@@ -94,7 +100,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra=''):
     lag = SEGNI[C.asc]; sa = R.SEGNO_ATTR[lag]
     l_seg, l_nat = C.signori_casa(1)
     ap(f"### Ascendente (Lagna): {lag} {a['gradi_dms']}\n")
-    ap(f"Nakṣatra **{a['nakshatra']}** pāda {a['pada']} (signore {a['nak_signore']}). Navāṃśa dell'ascendente: **{a['d9_nome']}**{' (vargottama: conferma il Rāśi)' if a['vargottama'] else ' (l\'«ascendente spirituale» orienta l\'Ātman; il Rāśi è l\'ego incarnato, L42)'}.\n")
+    ap(f"Nakṣatra **{a['nakshatra']}** pāda {a['pada']} (signore {a['nak_signore']}). {('Ascendente del Rāśi: **' + a['d9_nome'] + '**.') if d9m else ('Navāṃśa dell\'ascendente: **' + a['d9_nome'] + '**' + (' (vargottama: conferma il Rāśi)' if a['vargottama'] else ' (l\'«ascendente spirituale» orienta l\'Ātman; il Rāśi è l\'ego incarnato, L42)') + '.')}\n")
     ap(f"- Segno: {sa['elemento']}, {sa['modalita']}. Codice: {sa.get('codice','')}.\n- Tratti (corso): {sa.get('tratti','')}\n- Ombra: {sa.get('ombra','')}\n- Cosa manca: {sa.get('manca','')}\n")
     for L in dict.fromkeys(l_seg + l_nat):
         if L in C.pl:
@@ -234,20 +240,27 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra=''):
         ap('Antardaśā del Mahādaśā in corso\n')
         ap(tab(['Antardaśā', 'Inizio', 'Fine'], [[x['pianeta'], x['inizio'].strftime('%d/%m/%Y'), x['fine'].strftime('%d/%m/%Y')] for x in cur['antar_lista']]))
     # ---------------- 10. D9
-    ap("## 10. Navāṃśa (D9)\n")
-    ap(f"Il Navāṃśa dà significati più profondi e va letto in modo complementare al Rāśi; il suo ascendente («ascendente spirituale») orienta l'Ātman (L42). Ascendente D9: **{A9['lagna']}**. Divisione: ogni segno in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto.\n")
-    rows = []
-    for p in ORDINE:
-        d9 = A9['pianeti'][p]
-        rows.append([p, P[p]['segno_nome'], d9['segno'], cs(d9['casa']), d9['dignita'] if d9['dignita'] not in ('neutro', 'nd') else '', 'sì' if P[p]['vargottama'] else '', d9['forza']['livello']])
-    ap(tab(['Pianeta', 'Rāśi', 'Navāṃśa', 'Casa D9', 'Dignità in D9', 'Vargottama', 'Forza in D9'], rows))
-    ap("Segnali nel Navāṃśa\n")
-    for p in ORDINE:
-        for x in A9['pianeti'][p]['dosha']: ap(f"- {p} (D9): {x}.")
-    ap(f"- Ātma-kāraka nel Rāśi: {ak['pianeta']}; nel Navāṃśa si trova in **{A9['pianeti'][ak['pianeta']]['segno']}** ({A9['pianeti'][ak['pianeta']]['dignita']}).")
-    ap(f"- Luna nel Navāṃśa: {A9['pianeti']['Luna']['segno']}, {cs(A9['pianeti']['Luna']['casa'])}.\n")
+    if not d9m:
+        ap("## 10. Navāṃśa (D9)\n")
+        ap(f"Il Navāṃśa dà significati più profondi e va letto in modo complementare al Rāśi; il suo ascendente («ascendente spirituale») orienta l'Ātman (L42). Ascendente D9: **{A9['lagna']}**. Divisione: ogni segno in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto.\n")
+        rows = []
+        for p in ORDINE:
+            d9 = A9['pianeti'][p]
+            rows.append([p, P[p]['segno_nome'], d9['segno'], cs(d9['casa']), d9['dignita'] if d9['dignita'] not in ('neutro', 'nd') else '', 'sì' if P[p]['vargottama'] else '', d9['forza']['livello']])
+        ap(tab(['Pianeta', 'Rāśi', 'Navāṃśa', 'Casa D9', 'Dignità in D9', 'Vargottama', 'Forza in D9'], rows))
+        ap("Segnali nel Navāṃśa\n")
+        for p in ORDINE:
+            for x in A9['pianeti'][p]['dosha']: ap(f"- {p} (D9): {x}.")
+        ap(f"- Ātma-kāraka nel Rāśi: {ak['pianeta']}; nel Navāṃśa si trova in **{A9['pianeti'][ak['pianeta']]['segno']}** ({A9['pianeti'][ak['pianeta']]['dignita']}).")
+        ap(f"- Luna nel Navāṃśa: {A9['pianeti']['Luna']['segno']}, {cs(A9['pianeti']['Luna']['casa'])}.\n")
+    else:
+        ap("## 10. Rāśi di riferimento\n")
+        ap("Posizione dei pianeti nel Rāśi, per confronto con il Navāṃśa letto sopra. Un pianeta vargottama occupa lo stesso segno in entrambe le carte.\n")
+        ap(tab(['Pianeta', 'Segno Rāśi', 'Casa Rāśi', 'Segno Navāṃśa', 'Casa Navāṃśa', 'Vargottama'], [[p, P0[p]['segno_nome'], P0[p]['casa'], P[p]['segno_nome'], P[p]['casa'], 'sì' if P0[p]['vargottama'] else ''] for p in ORDINE]))
     ap("## 11. Limiti e note metodologiche\n")
     ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza). Con l'altra scelta cambiano gradi e talvolta segni.\n- **Nodi**: usato il nodo medio; la differenza dal nodo vero è di circa 1° e non cambia la lettura nei casi controllati.\n- **Aspetti, orbe di combustione, amicizie, «signore della casa N nella M»**: dal BPHS, perché il corso non li schematizza.\n- **Pianeti moderni** (Urano, Nettuno, Plutone): trattati come nel corso (co-governatori, dignità); il BPHS non li contempla.\n- **Livelli e pesi**: indicativi. La lettura finale richiede la sintesi di un astrologo; qui sono riportati tutti i fattori, così da poterla controllare.\n- **Salute**: nessuna diagnosi medica (L42, L47).\n")
+    if d9m: ap("- **Navāṃśa come carta principale**: i pesi sono quelli del Rāśi; il docente non ha uno schema di punteggio dedicato al D9, quindi i livelli qui valgono come confronto interno alla carta.\n")
+    ap(sintesi_finale(C, A, calc0, d9m, dasha))
     return '\n'.join(M), A, A9, dasha
 
 
@@ -298,3 +311,99 @@ def a_docx(md, out_path, titolo='Rāśi-chakra', autore=''):
                         if i == 0: run.font.color.rgb = RGBColor(255, 255, 255); run.font.bold = True
     d.core_properties.title = titolo; d.core_properties.author = autore or 'Jyotish Vedanga — motore di analisi'
     d.save(out_path)
+
+
+# ------------------------------------------------------------------ grafico (diamante nord-indiano)
+SIGLE = {'Sole': 'Sol', 'Luna': 'Lun', 'Marte': 'Mar', 'Mercurio': 'Mer', 'Giove': 'Gio', 'Venere': 'Ven', 'Saturno': 'Sat',
+         'Rahu': 'Rah', 'Ketu': 'Ket', 'Urano': 'Ura', 'Nettuno': 'Net', 'Plutone': 'Plu'}
+def dati_grafico(C, titolo):
+    case = []
+    for n in range(1, 13):
+        sg = (C.asc + n - 1) % 12
+        pl = [dict(sigla=SIGLE[p], nome=p, gradi=int(C.pl[p]['lon'] % 30), r=(C.pl[p]['stato'] == 'R')) for p in C.occupanti(n)]
+        case.append(dict(n=n, segno=sg + 1, segno_nome=SEGNI[sg], pianeti=pl))
+    return dict(titolo=titolo, ascendente=SEGNI[C.asc], case=case)
+
+# ------------------------------------------------------------------ sintesi finale
+def _motivi(fs, n=3, segno=None):
+    fs = [f for f in fs if f['peso'] != 0 and (segno is None or (f['peso'] > 0) == (segno > 0))]
+    fs = sorted(fs, key=lambda f: -abs(f['peso']))[:n]
+    return '; '.join(f"{f['testo']} ({'+' if f['peso'] > 0 else '−'}{abs(f['peso'])}, {f['fonte']})" for f in fs)
+
+def sintesi_finale(C, A, calc0, d9m, dasha):
+    P0 = calc0['punti']; out = []; ap = out.append
+    nm = 'Navāṃśa' if d9m else 'Rāśi'
+    ap(f"## 12. Sintesi finale: le caratteristiche principali e perché\n")
+    ap(f"Ogni punto qui sotto è ricavato dai fattori elencati nelle sezioni precedenti; dopo «Perché» ci sono i motivi con il loro peso e la fonte. È una sintesi dei dati del {nm}, non una predizione: la lettura finale spetta a un astrologo.\n")
+    lag = SEGNI[C.asc]; sa = R.SEGNO_ATTR[lag]; l_seg, l_nat = C.signori_casa(1)
+    # 1. impronta
+    ap(f"### 1. Impronta di base: ascendente {lag}\n")
+    ap(f"- **Tratti (corso)**: {sa.get('tratti','')}. **Ombra**: {sa.get('ombra','')}.")
+    sig = []
+    for L in dict.fromkeys(l_seg + l_nat):
+        if L in C.pl:
+            f = C.forza(L)
+            sig.append(f"{L} ({f['livello']}; {C.pos(L)})")
+    ap(f"- **Perché**: l'ascendente è {lag}; i suoi significatori sono " + '; '.join(sig) + '. Per la forza si vedano i fattori del singolo pianeta.')
+    occ1 = C.occupanti(1)
+    if occ1: ap(f"- In 1ª casa: **{', '.join(occ1)}**. Il docente parte da ciò che sta sull'ascendente perché lo colora direttamente (L47).")
+    ap('')
+    # 2. Luna e Sole
+    ln = C.pl['Luna']; sl = C.pl['Sole']
+    ap(f"### 2. Mondo emotivo e identità: Luna e Sole\n")
+    fL = C.forza('Luna'); fS = C.forza('Sole')
+    ap(f"- **Luna** in {SEGNI[ln['segno']]}, {cs(ln['casa'])}, nakṣatra {P0['Luna']['nakshatra']}: forza **{fL['livello']}**. Perché: {_motivi(fL['fattori'], 3) or 'nessun fattore di rilievo'}.")
+    ap(f"- **Sole** in {SEGNI[sl['segno']]}, {cs(sl['casa'])}: forza **{fS['livello']}**. Perché: {_motivi(fS['fattori'], 3) or 'nessun fattore di rilievo'}.")
+    if sl['segno'] == C.asc: ap("- Ascendente e Sole nello stesso segno: individualità marcata e poco incline a cambiare idea (R015, L47).")
+    ak = A['atma_karaka']; ap(f"- **Ātma-kāraka**: {ak['pianeta']} ({ak['gradi']}° nel segno), il pianeta più avanzato per grado, indicatore dell'anima; forza **{ak['forza']}**.")
+    ap('')
+    # 3. case
+    cs_ = A['case']; ordc = sorted(range(1, 13), key=lambda n: -cs_[n]['punteggio'])
+    forti = [n for n in ordc if cs_[n]['punteggio'] >= 1][:3]; deb = [n for n in reversed(ordc) if cs_[n]['punteggio'] <= -2][:3]
+    ap("### 3. Aree della vita più sostenute e più sotto pressione\n")
+    if forti:
+        ap("**Più sostenute**\n")
+        for n in forti:
+            c = cs_[n]; ap(f"- **{n}ª casa** ({c['segno']}; {c['significato'].split(';')[0]}): {c['livello']} ({c['punteggio']:+d}). Perché: {_motivi(c['fattori'], 3, +1) or 'equilibrio dei signori'}.")
+        ap('')
+    if deb:
+        ap("**Più sotto pressione**\n")
+        for n in deb:
+            c = cs_[n]; ap(f"- **{n}ª casa** ({c['segno']}; {c['significato'].split(';')[0]}): {c['livello']} ({c['punteggio']:+d}). Perché: {_motivi(c['fattori'], 3, -1) or 'pressione dei signori'}.")
+        ap('')
+    if not forti and not deb: ap("Nessuna casa si distingue nettamente: il quadro è misto e va letto caso per caso.\n")
+    # 4. pianeti
+    pf = sorted([p for p in ORDINE if p not in ('Rahu', 'Ketu')], key=lambda p: -A['pianeti'][p]['forza']['punteggio'])
+    forti_p = [p for p in pf if A['pianeti'][p]['forza']['punteggio'] >= 1][:3]; deb_p = [p for p in reversed(pf) if A['pianeti'][p]['forza']['punteggio'] <= -1][:3]
+    ap("### 4. Pianeti più forti e più fragili\n")
+    for p in forti_p:
+        d = A['pianeti'][p]; ap(f"- **{p}** forte: {d['segno']}, {cs(d['casa'])}, {d['forza']['livello']} ({d['forza']['punteggio']:+d}). Perché: {_motivi(d['forza']['fattori'], 3, +1)}.")
+    for p in deb_p:
+        d = A['pianeti'][p]; ap(f"- **{p}** fragile: {d['segno']}, {cs(d['casa'])}, {d['forza']['livello']} ({d['forza']['punteggio']:+d}). Perché: {_motivi(d['forza']['fattori'], 3, -1)}.")
+    if not forti_p and not deb_p: ap("- Nessun pianeta si distingue per forza o debolezza: il quadro è equilibrato.")
+    ap('')
+    # 5. segnali speciali
+    sp = []
+    for e in A['eclissi']: sp.append(f"**Eclissi {e['tipo']}** ({e['luminare']}–{e['nodo']}, orbe {e['orbe']}°): {e['nota']}.")
+    for p in C.occupanti(7):
+        if p in ('Marte', 'Saturno', 'Ketu'): sp.append(f"**Kuja-doṣa (corso)**: {p} in 7ª casa. Perché: per il docente un malefico nella casa dei legami la mette sotto pressione (L47).")
+    for p in ORDINE:
+        if p not in ('Rahu', 'Ketu', 'Sole', 'Luna') and C.pl[p]['stato'] == 'R': sp.append(f"**{p} retrogrado**: nel corso porta forza retrograda nei suoi periodi (R013, R020).")
+    for p in ORDINE:
+        if P0[p]['vargottama']: sp.append(f"**{p} vargottama**: stesso segno nel Rāśi e nel Navāṃśa, quindi posizione rafforzata.")
+    if sp:
+        ap("### 5. Segnali speciali\n"); [ap('- ' + x) for x in sp]; ap('')
+    # 6. nodi
+    nk = A['nodi_karmici'][:3]
+    if nk:
+        ap("### 6. Fattori che si ripetono (nodi karmici)\n")
+        for x in nk: ap(f"- **{x['pianeta']}** (peso {x['peso']}). Perché: " + '; '.join(x['motivi'][:4]) + '.')
+        ap('')
+    # 7. daśā
+    cur = dasha['corrente']
+    if cur:
+        ap("### 7. Periodo in corso (daśā Vimśottarī, calcolato sul Rāśi)\n")
+        pm = cur['maha']['pianeta']; pa = cur['antar']['pianeta']; d = A['pianeti'].get(pm) if not d9m else None
+        ap(f"- Mahādaśā **{pm}** / antardaśā **{pa}**. Il periodo maggiore dà il quadro generale e quello intermedio i karma in corso; per leggerli si guardano la forza e le case governate da questi pianeti (sezione 6).")
+    ap("\n*Questa sintesi riassume i fattori calcolati e non li sostituisce. Per i dettagli si rimanda alle sezioni 4 e 6.*\n")
+    return '\n'.join(out)

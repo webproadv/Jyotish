@@ -52,9 +52,18 @@
   #risultato th{background:var(--accent);color:var(--surface);text-align:left;padding:.45rem .6rem}
   #risultato td{border:1px solid var(--line);padding:.4rem .6rem;vertical-align:top}
   #risultato tr:nth-child(even) td{background:var(--surface-2)}
+  #diamante{display:none;margin:1.4rem 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:var(--shadow);text-align:center}
+  #diamante h2{font:560 1.15rem "Fraunces",serif;margin:.2rem 0 .6rem}
+  #diamante svg{width:min(520px,92vw);height:auto}
+  #diamante .ln{fill:none;stroke:var(--ink-faint);stroke-width:2}
+  #diamante .sg{font:600 17px "JetBrains Mono",monospace;fill:var(--ink-faint);text-anchor:middle}
+  #diamante .pl{font:600 15px "Source Sans 3",sans-serif;fill:var(--ink);text-anchor:middle}
+  #diamante .pl.r{fill:var(--warn)}
+  #diamante .as{font:700 15px "Source Sans 3",sans-serif;fill:var(--accent);text-anchor:middle}
+  #diamante .cap{font-size:.8rem;color:var(--ink-faint);margin:.4rem 0 0}
   .nota{font-size:.82rem;color:var(--ink-faint);margin-top:2rem}
   @media(max-width:820px){#layout{grid-template-columns:1fr}nav#toc{position:static;max-height:none}}
-  @media print{body{background:#fff;color:#000}header.top,form,#stato,.azioni,nav#toc,#riep{display:none!important}#layout{display:block!important}#risultato{border:0;box-shadow:none;padding:0}.tw{overflow:visible}#risultato table{font-size:8pt}#risultato tr,#risultato h2,#risultato h3{break-inside:avoid}#risultato h2,#risultato h3{break-after:avoid}}
+  @media print{body{background:#fff;color:#000}#diamante{break-inside:avoid}header.top,form,#stato,.azioni,nav#toc,#riep{display:none!important}#layout{display:block!important}#risultato{border:0;box-shadow:none;padding:0}.tw{overflow:visible}#risultato table{font-size:8pt}#risultato tr,#risultato h2,#risultato h3{break-inside:avoid}#risultato h2,#risultato h3{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -70,6 +79,9 @@
     <label>Data di nascita<input type="date" name="data" required min="1800-01-01" max="2100-12-31"></label>
     <label>Ora locale<input type="time" name="ora" required></label>
     <label>Luogo di nascita<input name="luogo" list="citta" required placeholder="es. Pistoia" maxlength="80"><datalist id="citta"></datalist></label>
+    <label>Carta da analizzare
+      <select name="carta"><option value="rashi" selected>Rāśi-chakra (tema natale)</option><option value="navamsha">Navāṃśa (D9)</option></select>
+      <span class="hint">Il D9 si legge come complemento del Rāśi</span></label>
     <label>Ayanāṃśa
       <select name="ayanamsha"><option value="centro_galattico" selected>Centro Galattico (0° Sagittario)</option><option value="lahiri">Lahiri</option></select>
       <span class="hint">Predefinita: 0° Sagittario</span></label>
@@ -80,6 +92,7 @@
     <div class="wide"><button id="go" type="submit">Calcola l'analisi</button> <span class="hint">L'ora esatta è decisiva: pochi minuti possono cambiare ascendente, nakṣatra e daśā.</span></div>
   </form>
   <div id="stato" role="status"></div>
+  <section id="diamante"><h2 id="dtit"></h2><svg id="dsvg" viewBox="0 0 640 640" role="img" aria-label="Diamante nord-indiano"></svg><p class="cap">Diamante nord-indiano: la casa 1 è in alto al centro e le case seguono in senso antiorario; il numero in ogni casa è il segno (1 = Ariete … 12 = Pesci). (R) = retrogrado.</p></section>
   <div id="riep"></div>
   <div class="azioni" id="azioni"><button class="sec" id="stampa" type="button">Stampa / salva PDF</button><button class="sec" id="scarica" type="button">Scarica Markdown</button></div>
   <div id="layout"><nav id="toc" aria-label="Indice"></nav><article id="risultato"></article></div>
@@ -95,7 +108,7 @@ let t; $('[name=luogo]').addEventListener('input',e=>{clearTimeout(t);const q=e.
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault(); const fd=Object.fromEntries(new FormData(e.target)); ultimo=fd;
   const st=$('#stato'); st.className=''; st.textContent='Calcolo in corso…'; $('#go').disabled=true;
-  $('#layout').style.display='none'; $('#riep').style.display='none'; $('#azioni').style.display='none';
+  $('#layout').style.display='none'; $('#riep').style.display='none'; $('#diamante').style.display='none'; $('#azioni').style.display='none';
   try{
     const r=await fetch('/api/analisi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});
     const j=await r.json(); if(!j.ok) throw new Error(j.errore||'Errore');
@@ -103,7 +116,28 @@ $('#f').addEventListener('submit',async e=>{
   }catch(err){st.className='err';st.textContent=err.message}
   $('#go').disabled=false;
 });
+function diamante(g){
+  const NS='http://www.w3.org/2000/svg', S=600, O=20, pt=(a,b)=>({x:O+a*S,y:O+b*S});
+  const T=pt(.5,0),R=pt(1,.5),B=pt(.5,1),L=pt(0,.5),TL=pt(0,0),TR=pt(1,0),BR=pt(1,1),BL=pt(0,1),C=pt(.5,.5),P1=pt(.75,.25),P2=pt(.25,.25),P3=pt(.75,.75),P4=pt(.25,.75);
+  const POLY={1:[T,P1,C,P2],2:[TL,T,P2],3:[TL,P2,L],4:[L,P2,C,P4],5:[BL,P4,L],6:[BL,B,P4],7:[B,P4,C,P3],8:[BR,B,P3],9:[BR,P3,R],10:[R,P3,C,P1],11:[TR,P1,R],12:[TR,T,P1]};
+  const svg=$('#dsvg'); svg.innerHTML='';
+  const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.appendChild(e);return e};
+  el('rect',{x:O,y:O,width:S,height:S,class:'ln'});
+  el('line',{x1:TL.x,y1:TL.y,x2:BR.x,y2:BR.y,class:'ln'}); el('line',{x1:TR.x,y1:TR.y,x2:BL.x,y2:BL.y,class:'ln'});
+  el('polygon',{points:[T,R,B,L].map(p=>p.x+','+p.y).join(' '),class:'ln'});
+  g.case.forEach(h=>{
+    const pts=POLY[h.n], c={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};
+    const grande=[1,4,7,10].includes(h.n), top=c.y-(grande?34:22);
+    el('text',{x:c.x,y:top,class:'sg'},h.segno);
+    const righe=[]; if(h.n===1) righe.push(['As','as']);
+    h.pianeti.forEach(p=>righe.push([p.sigla+' '+p.gradi+'°'+(p.r?' (R)':''),p.r?'pl r':'pl']));
+    const lh=19, y0=c.y-(grande?10:0)+(grande?0:2);
+    righe.forEach((r,i)=>el('text',{x:c.x,y:y0+i*lh,class:r[1]},r[0]));
+  });
+  $('#dtit').textContent=g.titolo+' · ascendente '+g.ascendente; $('#diamante').style.display='block';
+}
 function mostra(j){
+  diamante(j.grafico);
   const R=j.riepilogo, voci=[['Luogo',R.luogo],['Ascendente',R.ascendente],['Luna',R.luna],['Sole',R.sole],['Ayanāṃśa',R.ayanamsha]];
   $('#riep').innerHTML=voci.map(v=>`<div><small>${v[0]}</small><b></b></div>`).join('');
   $('#riep').querySelectorAll('b').forEach((b,i)=>b.textContent=voci[i][1]); $('#riep').style.display='grid';
