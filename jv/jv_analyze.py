@@ -180,7 +180,7 @@ class Carta:
                 if L['casa'] == 8 and 'signore del segno' in ' '.join(L['ruoli']): F.append((-2, f"il signore della 2ª ({L['pianeta']}) è nell'8ª: forte destabilizzazione (catena 2→4→8)", 'corso R008'))
         if n == 7:
             mal = [p for p in occ if p in ('Marte','Saturno','Ketu')]
-            if mal: F.append((-2, f"Kuja-doṣa (corso): {', '.join(mal)} in 7ª: la casa dei legami è compromessa", 'corso L47/R002'))
+            if mal: F.append((-2, f"Kuja-doṣa (corso): {', '.join(mal)} in 7ª: la casa dei legami è messa sotto pressione", 'corso L47/R002'))
         s = sum(a for a,_,_ in F)
         lab = 'sostenuta' if s >= 2 else 'discreta' if s == 1 else 'mista/neutra' if s >= -1 else 'sotto pressione' if s >= -3 else 'compromessa'
         note = []
@@ -267,7 +267,7 @@ class Carta:
             gov.append(dict(casa=n, segno=self.segno_casa(n), livello=a['livello'], occupanti=[o['pianeta'] for o in a['occupanti']]))
         gov_nat = [n for n in self.case_naturali_governate(p) if n not in self.case_governate(p)]
         dosha = []
-        if casa == 7 and p in ('Marte','Saturno','Ketu'): dosha.append('Kuja-doṣa (corso): malefico in 7ª, la casa dei legami è compromessa (L47)')
+        if casa == 7 and p in ('Marte','Saturno','Ketu'): dosha.append('Kuja-doṣa (corso): malefico in 7ª, la casa dei legami è messa sotto pressione (L47)')
         if casa in (1,2,4,7,8,12) and p == 'Marte': dosha.append('Maṅgala/Kuja-doṣa tradizionale: Marte in ' + ordinale(casa) + ' dal Lagna (annotazione; il corso lo estende ai malefici in 7ª)')
         for e in self.eclissi():
             if p in (e['luminare'], e['nodo']): dosha.append(f"eclissi {e['tipo']}: {e['luminare']} + {e['nodo']} nello stesso segno (orbe {e['orbe']}°) — {e['nota']}")

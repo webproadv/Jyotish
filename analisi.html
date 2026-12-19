@@ -58,6 +58,8 @@
   #diamante h2{font:560 1.15rem "Fraunces",serif;margin:.2rem 0 .6rem}
   #diamante svg{width:min(520px,92vw);height:auto}
   #diamante .ln{fill:none;stroke:var(--ink-faint);stroke-width:2}
+  #diamante .hc{fill:none;stroke:var(--ink-faint);stroke-width:1}
+  #diamante .hn{font:600 13px 'JetBrains Mono',monospace;fill:var(--ink-faint);text-anchor:middle}
   #diamante .sg{font:400 30px "Noto Sans Symbols 2","Source Sans 3",sans-serif;fill:var(--ink-faint);text-anchor:middle}
   #diamante .pl{font:600 13.5px "Source Sans 3",sans-serif;fill:var(--ink);text-anchor:middle}
   #diamante .pl.r{fill:var(--warn)}
@@ -106,7 +108,7 @@
     <div class="wide"><button id="go" type="submit">Calcola l'analisi</button> <span class="hint">L'ora esatta è decisiva: pochi minuti possono cambiare ascendente, nakṣatra e daśā.</span></div>
   </form>
   <div id="stato" role="status"></div>
-  <section id="diamante"><h2 id="dtit"></h2><svg id="dsvg" viewBox="0 0 640 640" role="img" aria-label="Diamante nord-indiano"></svg><p class="cap">Diamante nord-indiano: la casa 1 è in alto al centro e le case seguono in senso antiorario; in ogni casa il simbolo grande è il segno; i pianeti hanno gradi, primi e secondi nel segno. ℞ = retrogrado.</p></section>
+  <section id="diamante"><h2 id="dtit"></h2><svg id="dsvg" viewBox="0 0 640 640" role="img" aria-label="Diamante nord-indiano"></svg><p class="cap">Diamante nord-indiano: la casa 1 è in alto al centro e le case seguono in senso antiorario; in ogni casa il numero cerchiato è la casa e il simbolo grande è il segno; i pianeti hanno gradi, primi e secondi nel segno. ℞ = retrogrado.</p></section>
   <div id="riep"></div>
   <div class="azioni" id="azioni"><button class="sec" id="stampa" type="button">Stampa / salva PDF</button><button class="sec" id="scarica" type="button">Scarica Markdown</button></div>
   <div id="layout"><nav id="toc" aria-label="Indice"></nav><article id="risultato"></article></div>
@@ -144,6 +146,7 @@ function diamante(g){
     const pts=POLY[h.n], c={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};
     const grande=[1,4,7,10].includes(h.n), top=c.y-(grande?44:8);
     el('text',{x:c.x,y:top,class:'sg'},ZOD[h.segno-1]+TX);
+    const nx=c.x-(grande?40:32), ny=top-9; el('circle',{cx:nx,cy:ny,r:12,class:'hc'}); el('text',{x:nx,y:ny+4.5,class:'hn'},h.n);
     const righe=[]; if(h.n===1) righe.push(['Asc '+g.asc_gms,'as','']);
     h.pianeti.forEach(p=>righe.push([p.gms+(p.r?' ℞':''),p.r?'pl r':'pl',p.simbolo+TX]));
     const lh=22, y0=c.y-(grande?10:-24);
