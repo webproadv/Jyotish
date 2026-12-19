@@ -74,7 +74,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap("## 0. Come leggere questo rapporto\n")
     ap("Le **regole del corso** (lezioni 11–47 e schema di dignità confermato) hanno la priorità. Il **BPHS** è usato per ciò che il corso non schematizza (aspetti dei pianeti, orbe di combustione, amicizie naturali, «signore della casa N nella casa M») ed è sempre indicato come tale. Dove i due divergono, il rapporto lo segnala.\n")
     ap("Ogni conclusione ha i suoi **fattori** con il peso e la fonte. I livelli (forte, medio, debole, compromesso; sostenuta, mista, sotto pressione, compromessa) sono **riassunti indicativi** di una somma dichiarata: servono a capire dove guardare e **non sostituiscono la sintesi di un astrologo**. Il docente stesso avverte che non esiste una ricetta e che nessun fattore si legge da solo (L42).\n")
-    ap("Pesi usati per i pianeti: domicilio +2, esaltazione +1, esilio −1, caduta −2, retrogrado −1, in dusthāna −1, in kendra +1, congiunzione con un malefico −2 (≤3°) o −1 (≤6°), con Giove/Luna +1, aspetto di un malefico −1 o di Giove/Luna +1 (BPHS), combustione −1 (BPHS), segno di un amico +1 o di un nemico −1, significatore naturale della casa in cui sta +1. Livello: ≥3 forte, 1–2 buono, 0 medio, −1 debole, ≤−2 compromesso. Per le case: occupanti, aspetti, forza dei signori (sia del segno in cui cade la casa sia del segno naturale), Kuja-doṣa e catena 2→4→8. Livello: ≥2 sostenuta, 1 discreta, 0/−1 mista, −2/−3 sotto pressione, ≤−4 compromessa.\n")
+    ap("Pesi usati per i pianeti: domicilio +2, esaltazione +1, esilio −1, caduta −2, retrogrado −1, in dusthāna −1, in kendra +1, congiunzione con un malefico −2 (≤3°) o −1 (≤6°), con Giove/Luna +1, aspetto di un malefico −1 o di Giove/Luna +1 (BPHS), combustione −1 (BPHS), oscuramento di Sole (da Ketu) o Luna (da Rahu): −3 se stesso segno entro 3°, −2 entro 6°, −1 con orbe largo, −2 se il nodo sta in un segno governato dal luminare, −1 se il nodo è sull'ascendente governato dal luminare, segno di un amico +1 o di un nemico −1, significatore naturale della casa in cui sta +1. Livello: ≥3 forte, 1–2 buono, 0 medio, −1 debole, ≤−2 compromesso. Per le case: occupanti, aspetti, forza dei signori (sia del segno in cui cade la casa sia del segno naturale), Kuja-doṣa e catena 2→4→8. Livello: ≥2 sostenuta, 1 discreta, 0/−1 mista, −2/−3 sotto pressione, ≤−4 compromessa.\n")
     # ---------------- 1. posizioni
     ap("## 1. Posizioni (" + ("Navāṃśa, con il Rāśi di riferimento" if d9m else "Rāśi-chakra e Navāṃśa") + ")\n")
     if d9m: ap("Questa lettura tratta il **Navāṃśa (D9) come carta principale**: segni, gradi e case sono quelli del D9 (ogni segno è diviso in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto). Le regole di forza e di casa sono le stesse del Rāśi. Nakṣatra, pāda e daśā restano quelli del Rāśi, perché si calcolano sulla longitudine della Luna nel Rāśi. Il docente usa il Navāṃśa come lettura complementare: il suo ascendente («ascendente spirituale») orienta l'Ātman (L42), quindi va letto insieme al Rāśi e non al suo posto.\n")
@@ -115,6 +115,8 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap(f"Nakṣatra **{ln['nakshatra']}** pāda {ln['pada']}; signori del nakṣatra: **{ln['nak_signore']}** (e i pianeti associati dal corso). Il nakṣatra e il daśā sono **individuali**, non sono transiti (L42, L47).\n")
     for e in A['eclissi']:
         ap(f"- **Eclissi {e['tipo']}**: {e['luminare']} + {e['nodo']} (orbe {e['orbe']}°). {e['intensita'].capitalize()}. {e['nota']}.")
+    for x in A['oscuramenti']:
+        if x['caso'] != 'stesso segno': ap(f"- **Oscuramento**: {x['testo']} (regola del corso: Rahu oscura la Luna, Ketu oscura il Sole).")
     ap('')
     s = P['Sole']
     ap(f"### Sole: {s['segno_nome']} {s['gradi_dms']}, {cs(s['casa'])}\n")
@@ -141,6 +143,8 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     for p in ORDINE:
         if P[p]['vargottama']: sp.append(f"**{p} vargottama** ({P[p]['segno_nome']} anche nel Navāṃśa): posizione rafforzata.")
     for e in A['eclissi']: sp.append(f"Eclissi {e['tipo']}: {e['luminare']}–{e['nodo']}, orbe {e['orbe']}°.")
+    for x in A['oscuramenti']:
+        if x['caso'] != 'stesso segno': sp.append(f"**Oscuramento**: {x['testo']}.")
     for x in sp: ap(f'- {x}')
     ap('')
     # ---------------- 4. case
@@ -393,6 +397,8 @@ def sintesi_finale(C, A, calc0, d9m, dasha):
     # 5. segnali speciali
     sp = []
     for e in A['eclissi']: sp.append(f"**Eclissi {e['tipo']}** ({e['luminare']}–{e['nodo']}, orbe {e['orbe']}°): {e['nota']}.")
+    for x in A['oscuramenti']:
+        if x['caso'] != 'stesso segno': sp.append(f"**Oscuramento**: {x['testo']}. Perché: per il docente Rahu oscura la Luna e Ketu il Sole; il luminare oscurato non può essere letto come un signore forte (−{abs(x['peso'])} sulla sua forza).")
     for p in C.occupanti(7):
         if p in ('Marte', 'Saturno', 'Ketu'): sp.append(f"**Kuja-doṣa (corso)**: {p} in 7ª casa. Perché: per il docente un malefico nella casa dei legami la mette sotto pressione (L47).")
     for p in ORDINE:
