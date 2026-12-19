@@ -316,13 +316,21 @@ def a_docx(md, out_path, titolo='Rāśi-chakra', autore=''):
 # ------------------------------------------------------------------ grafico (diamante nord-indiano)
 SIGLE = {'Sole': 'Sol', 'Luna': 'Lun', 'Marte': 'Mar', 'Mercurio': 'Mer', 'Giove': 'Gio', 'Venere': 'Ven', 'Saturno': 'Sat',
          'Rahu': 'Rah', 'Ketu': 'Ket', 'Urano': 'Ura', 'Nettuno': 'Net', 'Plutone': 'Plu'}
+SIMBOLI = {'Sole': '☉', 'Luna': '☽', 'Marte': '♂', 'Mercurio': '☿', 'Giove': '♃', 'Venere': '♀', 'Saturno': '♄',
+            'Rahu': '☊', 'Ketu': '☋', 'Urano': '♅', 'Nettuno': '♆', 'Plutone': '♇'}
+
+def _gms(x):
+    t = int(round(x * 3600)); t = min(t, 30 * 3600 - 1)
+    return f"{t // 3600}°{(t % 3600) // 60:02d}′{t % 60:02d}″"
+
 def dati_grafico(C, titolo):
     case = []
     for n in range(1, 13):
         sg = (C.asc + n - 1) % 12
-        pl = [dict(sigla=SIGLE[p], nome=p, gradi=int(C.pl[p]['lon'] % 30), r=(C.pl[p]['stato'] == 'R')) for p in C.occupanti(n)]
+        pl = [dict(sigla=SIGLE[p], nome=p, simbolo=SIMBOLI[p], gradi=int(C.pl[p]['lon'] % 30), gms=_gms(C.pl[p]['lon'] % 30), r=(C.pl[p]['stato'] == 'R'))
+              for p in C.occupanti(n)]
         case.append(dict(n=n, segno=sg + 1, segno_nome=SEGNI[sg], pianeti=pl))
-    return dict(titolo=titolo, ascendente=SEGNI[C.asc], case=case)
+    return dict(titolo=titolo, ascendente=SEGNI[C.asc], asc_gms=_gms(C.asc_lon % 30), case=case)
 
 # ------------------------------------------------------------------ sintesi finale
 def _motivi(fs, n=3, segno=None):
