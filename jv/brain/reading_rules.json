@@ -1,0 +1,535 @@
+{
+ "pipeline": [
+  {
+   "step": 1,
+   "id": "input",
+   "title": "Dati di input",
+   "desc": "Ascendente (segno), posizione di ogni graha (segno, grado, R/RC), ayanāṃśa usata. Opzionali: nakṣatra lunare, ora di nascita per varga.",
+   "uses": [
+    "concept:whole_sign",
+    "concept:ayanamsa",
+    "concept:retrogrado"
+   ],
+   "src": [
+    "L25",
+    "L47"
+   ]
+  },
+  {
+   "step": 2,
+   "id": "map_houses",
+   "title": "Mappa segni → case (whole sign)",
+   "desc": "La 1ª casa è il segno dell'ascendente; le altre seguono in ordine zodiacale. Per ogni casa: segno, elemento, modalità, gruppo puruṣārtha, kendra/dusthāna, casa complementare.",
+   "uses": [
+    "sign",
+    "house",
+    "house_group",
+    "house_class"
+   ],
+   "src": [
+    "L25",
+    "L44",
+    "L45"
+   ]
+  },
+  {
+   "step": 3,
+   "id": "main_factors",
+   "title": "Fattori principali: Lagna → Candra-lagna → Sole",
+   "desc": "Segno dell'ascendente e suo signore (dove sta, da chi è governato); Luna (segno, casa, nakṣatra); Sole. Ascendente+Sole nello stesso segno = individualità forte. Se Luna in Ariete con Leone→ ‘impossibile da ragionare’; Luna in Gemelli ammorbidisce.",
+   "uses": [
+    "concept:ordine_fattori",
+    "concept:tipo_astrologico"
+   ],
+   "src": [
+    "L19",
+    "L33",
+    "L42",
+    "L47"
+   ]
+  },
+  {
+   "step": 4,
+   "id": "planets_in_houses",
+   "title": "Pianeti in casa + case che governano",
+   "desc": "Per ogni pianeta: casa occupata, segno, dignità (domicilio/esaltazione/esilio/caduta), case governate (ruled_by inverso), natura (benefico/malefico), R/RC, combustione/vicinanza (congiunzione 0-3° piena, fino a 6° vedica). Più pianeti nella stessa casa si condizionano.",
+   "uses": [
+    "planet",
+    "concept:congiunzione",
+    "concept:esilio_caduta"
+   ],
+   "src": [
+    "L20",
+    "L36",
+    "L45",
+    "L47"
+   ]
+  },
+  {
+   "step": 5,
+   "id": "signs_to_houses",
+   "title": "Dove cadono i segni (prima i segni, poi le case)",
+   "desc": "Per leggere una casa: segno che vi cade + segno naturale + sue due karaka; es. si cerca dove cade lo Scorpione (4ª nel tema di esempio) prima di leggere l'8ª.",
+   "uses": [
+    "sign",
+    "house"
+   ],
+   "src": [
+    "L44",
+    "L47"
+   ]
+  },
+  {
+   "step": 6,
+   "id": "final_lords",
+   "title": "Signori finali (catena dei governatori)",
+   "desc": "Per ogni casa/pianeta risalire: pianeta → segno in cui sta → suo signore → … fino al fattore finale (se circolare, il pianeta in domicilio). Il signore finale è il vero reggente.",
+   "uses": [
+    "concept:signore_finale"
+   ],
+   "src": [
+    "L26",
+    "L46",
+    "L47"
+   ]
+  },
+  {
+   "step": 7,
+   "id": "dependencies",
+   "title": "Dipendenze fra case",
+   "desc": "Applicare le catene: 2→4→8, 3→7→11, 1→5, 6 e 12 dall'8, 9 realizza la 12; casa compromessa se il suo signore è in śatru/esilio/caduta, con malefici o in dusthāna.",
+   "uses": [
+    "house:depends_on",
+    "concept:casa_distrutta"
+   ],
+   "src": [
+    "L25",
+    "L28",
+    "L36",
+    "L44",
+    "L45"
+   ]
+  },
+  {
+   "step": 8,
+   "id": "special",
+   "title": "Segnali speciali",
+   "desc": "Kuja-doṣa (malefico in 7ª); eclissi (Luna+Rahu); Ketu = Rudra/Mokṣa-kāraka; Sole e Luna mai R; R vs RC; vargottama; cuspidi 0-2°/28-30°; Ātma-kāraka (solo se forte).",
+   "uses": [
+    "concept:kuja_dosha",
+    "concept:retrogrado",
+    "concept:atmakaraka"
+   ],
+   "src": [
+    "L42",
+    "L47"
+   ]
+  },
+  {
+   "step": 9,
+   "id": "nakshatra_dasha",
+   "title": "Nakṣatra lunare e daśā",
+   "desc": "Nakṣatra della Luna → signori → sequenza Mahā/Antar/Pratyantar. NB: periodi individuali, non transiti.",
+   "uses": [
+    "concept:nakshatra",
+    "concept:dasha"
+   ],
+   "src": [
+    "L42",
+    "L47"
+   ]
+  },
+  {
+   "step": 10,
+   "id": "synthesis",
+   "title": "Sintesi: 2-3 nodi karmici + deontologia",
+   "desc": "Trovare i 2-3 nodi che spiegano il resto; non comunicare la prima percezione; nessuna diagnosi medica; mostrare vissuto, non sentenze; non proiettare la propria esperienza.",
+   "uses": [
+    "concept:deontologia"
+   ],
+   "src": [
+    "L30",
+    "L42",
+    "L47"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R001",
+   "when": "pianeta malefico nella 1ª casa",
+   "then": "Nascita/esordio con tratti forti; il malefico 'complica' la casa in cui sta.",
+   "confidence": "alta",
+   "src": [
+    "L45",
+    "L47"
+   ]
+  },
+  {
+   "id": "R002",
+   "when": "Marte, Saturno o Ketu nella 7ª casa",
+   "then": "Kuja-doṣa: 7ª compromessa (legami di coppia e amicali instabili).",
+   "confidence": "alta",
+   "src": [
+    "L47"
+   ]
+  },
+  {
+   "id": "R003",
+   "when": "Luna e Rahu nella stessa casa",
+   "then": "Eclissi lunare: emotività/mente afflitte, tendenza depressiva, attrazione per l'illusione.",
+   "confidence": "alta",
+   "src": [
+    "L47"
+   ]
+  },
+  {
+   "id": "R004",
+   "when": "Ketu nella casa N",
+   "then": "Ketu = Rudra, distrugge più degli altri nella casa N ma è Mokṣa-kāraka: spinta alla rinuncia. In 2ª il più devastante; in 9ª spinta estrema alla liberazione.",
+   "confidence": "alta",
+   "src": [
+    "L45",
+    "L47"
+   ]
+  },
+  {
+   "id": "R005",
+   "when": "Sole nella 2ª casa",
+   "then": "Problemi con padre/autorità.",
+   "confidence": "media",
+   "src": [
+    "L45"
+   ]
+  },
+  {
+   "id": "R006",
+   "when": "Marte nella 9ª casa",
+   "then": "Contrapposizione alla spiritualità.",
+   "confidence": "media",
+   "src": [
+    "L45"
+   ]
+  },
+  {
+   "id": "R007",
+   "when": "Luna nella 10ª casa",
+   "then": "Piattaforma senza ostacoli.",
+   "confidence": "media",
+   "src": [
+    "L45"
+   ]
+  },
+  {
+   "id": "R008",
+   "when": "signore della 2ª casa nell'8ª",
+   "then": "Forte destabilizzazione (2→4→8).",
+   "confidence": "alta",
+   "src": [
+    "L25",
+    "L28"
+   ]
+  },
+  {
+   "id": "R009",
+   "when": "pianeta nel proprio segno (domicilio)",
+   "then": "Espressione equilibrata e integra: scalda ma non brucia.",
+   "confidence": "alta",
+   "src": [
+    "L20",
+    "L33"
+   ]
+  },
+  {
+   "id": "R010",
+   "when": "pianeta nel segno di esaltazione",
+   "then": "Manifestazione invasiva/eccessiva, pro e contro; solo nel segno, non nella casa.",
+   "confidence": "alta",
+   "src": [
+    "L20",
+    "L33",
+    "L46"
+   ]
+  },
+  {
+   "id": "R011",
+   "when": "pianeta nel segno di esilio",
+   "then": "Si manifesta POCO (lontano da casa); indica ciò che manca al segno.",
+   "confidence": "alta",
+   "src": [
+    "L20",
+    "L26",
+    "L33"
+   ]
+  },
+  {
+   "id": "R012",
+   "when": "pianeta nel segno di caduta",
+   "then": "Si manifesta MALE (picchi distorti e vuoti); peggio dell'esilio.",
+   "confidence": "alta",
+   "src": [
+    "L20",
+    "L26",
+    "L33",
+    "L39"
+   ]
+  },
+  {
+   "id": "R013",
+   "when": "pianeta retrogrado (R)",
+   "then": "Funziona male (benefico → in parte malefico; malefico → più malefico); porta forza retrograda nel suo daśā.",
+   "confidence": "alta",
+   "src": [
+    "L42",
+    "L47"
+   ]
+  },
+  {
+   "id": "R014",
+   "when": "pianeta RC (fine retrogradazione)",
+   "then": "Fine retrogradazione: karma in esaurimento.",
+   "confidence": "alta",
+   "src": [
+    "L47"
+   ]
+  },
+  {
+   "id": "R015",
+   "when": "segno dell'ascendente = segno del Sole",
+   "then": "Individualità forte (≠ persona forte); difficile cambiare idea.",
+   "confidence": "alta",
+   "src": [
+    "L47"
+   ]
+  },
+  {
+   "id": "R016",
+   "when": "casa vuota",
+   "then": "Guardare il governatore: se forte la casa è importante.",
+   "confidence": "alta",
+   "src": [
+    "L46"
+   ]
+  },
+  {
+   "id": "R017",
+   "when": "due pianeti entro 3° (congiunzione)",
+   "then": "Congiunzione piena; fino a 6° in vedica; la combustione di Venere da Marte è citata; Mercurio vicino al Sole assume caratteri solari.",
+   "confidence": "media",
+   "src": [
+    "L36",
+    "L44",
+    "L47"
+   ]
+  },
+  {
+   "id": "R018",
+   "when": "pianeta in un segno governato da X",
+   "then": "Il pianeta è 'ombreggiato' dal signore del segno: pesa di più X.",
+   "confidence": "media",
+   "src": [
+    "L44"
+   ]
+  },
+  {
+   "id": "R019",
+   "when": "lettura di una casa N",
+   "then": "Leggere ogni casa con due karaka: il segno in cui cade + il segno naturale; più i complementari (1/7, 2/8, 3/9, 4/10, 5/11, 6/12).",
+   "confidence": "alta",
+   "src": [
+    "L25",
+    "L44"
+   ]
+  },
+  {
+   "id": "R020",
+   "when": "pianeta retrogrado alla nascita e periodo (daśā) di quel pianeta",
+   "then": "Forza retrograda in ogni periodo di quel pianeta.",
+   "confidence": "alta",
+   "src": [
+    "L47"
+   ]
+  }
+ ],
+ "bphs_rules": [
+  {
+   "id": "B001",
+   "when": "Si valuta un pianeta",
+   "then": "Controllare la dignità: esaltazione (pieno), mūlatrikoṇa (3/4), domicilio (1/2), amico (1/4), neutro (1/8), nemico/caduta (nullo).",
+   "src": [
+    "BPHS03"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B002",
+   "when": "Due pianeti sono in relazione",
+   "then": "Combinare relazione naturale + temporanea: amica+amica = amica estrema; amica+neutrale = amica; nemica+amica = neutrale; nemica+neutrale = nemica; nemica+nemica = nemica estrema.",
+   "src": [
+    "BPHS03"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B003",
+   "when": "Pianeta nella 2ª, 3ª, 4ª, 10ª, 11ª o 12ª da un altro",
+   "then": "Amico temporaneo; nelle altre case (1ª, 5ª, 6ª, 7ª, 8ª, 9ª) nemico temporaneo.",
+   "src": [
+    "BPHS03"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B004",
+   "when": "Calcolo degli aspetti planetari",
+   "then": "Tutti i pianeti aspettano la 7ª; Marte aspetta anche 4ª e 8ª, Giove 5ª e 9ª, Saturno 3ª e 10ª.",
+   "src": [
+    "BPHS26"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B005",
+   "when": "Calcolo degli aspetti di segno (Jaimini/rāśi-dṛṣṭi)",
+   "then": "Segni mobili aspettano i fissi (tranne l'adiacente); fissi aspettano i mobili (tranne l'adiacente); doppi aspettano gli altri doppi.",
+   "src": [
+    "BPHS08"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B006",
+   "when": "Pianeta entro i gradi di combustione dal Sole",
+   "then": "Combusto (Luna 12°, Marte 17°/8° R, Mercurio 14°/12° R, Giove 11°, Venere 10°/8° R, Saturno 16°); Rahu e Ketu non si bruciano.",
+   "src": [
+    "BPHS07"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B007",
+   "when": "Si valuta il segno dell'ascendente",
+   "then": "Individuare benefici/malefici funzionali dalla tabella cap. 34; il signore di kendra e koṇa insieme è yoga-karaka; signori di 3ª, 6ª, 11ª sono sfavorevoli; 2ª, 8ª, 12ª dipendono dalle associazioni.",
+   "src": [
+    "BPHS34"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B008",
+   "when": "Signore di un kendra + signore di un koṇa si congiungono, si scambiano o si aspettano",
+   "then": "Raja-yoga (potere, fama).",
+   "src": [
+    "BPHS34"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B009",
+   "when": "Tutti i pianeti ricadono in segni dello stesso tipo o in configurazioni di case",
+   "then": "Verificare i 32 Nabhasa-yoga (Asraya, Dala, Akriti, Saṅkhyā); se ne esiste uno di tipo Akriti/Asraya, gli yoga Saṅkhyā non operano.",
+   "src": [
+    "BPHS35"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B010",
+   "when": "Signore della casa N in casa M",
+   "then": "Leggere l'effetto nella tabella del cap. 24 (144 combinazioni) e incrociare con forza, aspetti e karaka.",
+   "src": [
+    "BPHS24"
+   ],
+   "confidence": "media"
+  },
+  {
+   "id": "B011",
+   "when": "Si imposta il daśā",
+   "then": "Individuare il nakṣatra della Luna → signore → ordine Vimśottarī (Sole 6, Luna 10, Marte 7, Rahu 18, Giove 16, Saturno 19, Mercurio 17, Ketu 7, Venere 20 = 120 anni); sottoperiodo = anni Mahādaśā × anni Antardaśā / 120.",
+   "src": [
+    "BPHS03",
+    "BPHS47"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B012",
+   "when": "Si valuta la forza globale di un pianeta",
+   "then": "Ṣaḍbala in rūpa contro il minimo (Sole 6,5; Luna 6; Marte 5; Mercurio 7; Giove 6,5; Venere 5,5; Saturno 5) e Viṃśopaka nei varga.",
+   "src": [
+    "BPHS27",
+    "BPHS07"
+   ],
+   "confidence": "alta"
+  },
+  {
+   "id": "B013",
+   "when": "Si valuta una casa",
+   "then": "Considerare anche i karaka fissi della casa (1 Sole, 2 Giove, 3 Marte, 4 Luna, 5 Giove, 6 Marte, 7 Venere, 8 Saturno, 9 Giove, 10 Mercurio, 11 Giove, 12 Saturno) e l'argala.",
+   "src": [
+    "BPHS32",
+    "BPHS31"
+   ],
+   "confidence": "media"
+  },
+  {
+   "id": "B014",
+   "when": "Il dato di dignità del corso e quello BPHS divergono",
+   "then": "Mantenere entrambi (schema=corso / schema=bphs) e mostrare all'utente la variante; per l'esame usare lo schema del docente, per il confronto con i testi quello BPHS.",
+   "src": [
+    "BPHS03"
+   ],
+   "confidence": "alta"
+  }
+ ],
+ "data_gaps": [
+  {
+   "area": "Dignità planetaria",
+   "gap": "Lo schema del corso differisce da quello classico/BPHS (es. esaltazioni dei pianeti moderni, esilio/caduta). Sono registrate 13 varianti ‘variante_docente’ da risolvere.",
+   "needed_for": "Valutazione forza pianeti",
+   "priority": "alta"
+  },
+  {
+   "area": "Segni e gradi",
+   "gap": "Nessuna tabella dei confini in gradi per decade/navāṃśa completa (solo principio D9 = 3°20').",
+   "needed_for": "Varga",
+   "priority": "media"
+  },
+  {
+   "area": "Ora/luogo",
+   "gap": "Metodo di calcolo di ascendente e posizioni (effemeridi) non incluso: l'app dovrà usare effemeridi esterne (es. Swiss Ephemeris) con ayanāṃśa selezionabile.",
+   "needed_for": "Calcolo input automatico",
+   "priority": "alta"
+  },
+  {
+   "area": "Testi citati",
+   "gap": "BPHS, Frawley, Tolomeo ecc. non caricati: solo i passi riportati a lezione. Da aggiungere come sorgenti.",
+   "needed_for": "Validazione conoscenza",
+   "priority": "media"
+  },
+  {
+   "area": "Regole di sintesi",
+   "gap": "Le regole R001–R020 sono estratte dagli esempi; manca la lettura sistematica 'pianeta X in casa N' per tutte le 108 combinazioni.",
+   "needed_for": "Generazione automatica del testo",
+   "priority": "media"
+  },
+  {
+   "area": "BPHS · capitoli non schematizzati",
+   "gap": "Il BPHS ha 97 capitoli: schematizzati solo quelli fondamentali. Mancano: effetti dettagliati delle case (cap. 12–23), pianeti nelle case (cap. 25), Kālacakra e altre daśā (cap. 46–50), Aṣṭakavarga completo (cap. 66+), nascite particolari, rimedi, nomi dei 60 Ṣaṣṭyaṃśa.",
+   "needed_for": "Lettura profonda",
+   "priority": "media"
+  },
+  {
+   "area": "BPHS · deità dei nakṣatra",
+   "gap": "L'elenco delle divinità dei nakṣatra nella traduzione scansionata presenta incongruenze (OCR/edizione); alcune non sono riportate (es. Dhaniṣṭhā).",
+   "needed_for": "Rimedi",
+   "priority": "bassa"
+  },
+  {
+   "area": "BPHS · verso 24.69",
+   "gap": "Il verso sul 6° signore nella 9ª casa è frammentario nella fonte: la voce è marcata come incompleta.",
+   "needed_for": "Lettura signori delle case",
+   "priority": "bassa"
+  }
+ ]
+}

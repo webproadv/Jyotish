@@ -1,0 +1,887 @@
+{
+ "nota": "BPHS cap. 24 — effetto del signore della casa N posto nella casa M (sintesi in italiano). Il verso 6ª→9ª è frammentario nella fonte.",
+ "regole_generali": [
+  {
+   "titolo": "Pianeta con due signorie",
+   "testo": "Si valutano entrambe le signorie per la stessa posizione; se i risultati sono opposti si annullano, se di natura diversa si manifestano entrambi (es. Saturno in 5ª per Pesci: 11ª signoria dà figli e felicità, 12ª priva di istruzione)."
+  },
+  {
+   "titolo": "Intensità",
+   "testo": "Il pianeta dà effetti pieni, dimezzati o di un quarto secondo la sua forza (piena, media, trascurabile)."
+  },
+  {
+   "titolo": "Sole e Luna",
+   "testo": "Possiedono un solo segno: gli effetti indicati si applicano direttamente."
+  },
+  {
+   "titolo": "Cautela",
+   "testo": "Gli effetti vanno sempre incrociati con altri fattori (aspetti, forza, congiunzioni, karaka): applicarli da soli porta a errori."
+  }
+ ],
+ "voci": [
+  {
+   "signore_casa": 1,
+   "in_casa": 1,
+   "testo": "In 1ª: buona salute e vigore, intelligente, incostante, due mogli e unioni con altre donne.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 2,
+   "testo": "In 2ª: guadagni, istruito, felice, virtuoso, religioso, onorato; più mogli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 3,
+   "testo": "In 3ª: coraggioso come un leone, ricco di ogni bene, onorato, intelligente e felice; due mogli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 4,
+   "testo": "In 4ª: felicità da padre e madre, molti fratelli, virtuoso, attraente e passionale.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 5,
+   "testo": "In 5ª: felicità dai figli mediocre, perde il primo figlio, onorato, incline all'ira, caro al re.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 6,
+   "testo": "In 6ª (se legato a un malefico): privo di benessere fisico e tormentato dai nemici, se manca l'aspetto di un benefico.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 7,
+   "testo": "In 7ª: se malefico, la moglie non vive a lungo; se benefico, vaga senza meta, povero e abbattuto, oppure diventa re (se forte).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 8,
+   "testo": "In 8ª: dotto ma malaticcio, ladro, molto irascibile, giocatore, unito alle mogli altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 9,
+   "testo": "In 9ª: fortunato, caro alla gente, devoto a Viṣṇu, abile, eloquente, con moglie, figli e ricchezze.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 10,
+   "testo": "In 10ª: felicità dal padre, onori e favore regale, fama, ricchezza guadagnata da sé.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 11,
+   "testo": "In 11ª: sempre guadagni, buone qualità, fama, più mogli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 1,
+   "in_casa": 12,
+   "testo": "In 12ª (senza aspetto di benefici): privo di benessere fisico, spende inutilmente, molto irascibile.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 1,
+   "testo": "In 1ª: figli e ricchezza, ostile alla propria famiglia, lussurioso, duro di cuore, fa i lavori altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 2,
+   "testo": "In 2ª: ricco, orgoglioso, due o più mogli, senza figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 3,
+   "testo": "In 3ª: se legato a un benefico: valoroso, saggio, virtuoso, lussurioso, avaro; se legato a un malefico: eterodosso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 4,
+   "testo": "In 4ª: ogni tipo di ricchezza; se esaltato e con Giove, pari a un re.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 5,
+   "testo": "In 5ª: ricco; lui e i suoi figli sono intenti ad accumulare ricchezza.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 6,
+   "testo": "In 6ª: con un benefico guadagna dai nemici; con un malefico perde per colpa dei nemici e rischia mutilazioni agli stinchi.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 7,
+   "testo": "In 7ª: dedito alle donne altrui, medico; se un malefico lo tocca, la moglie è di dubbia condotta.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 8,
+   "testo": "In 8ª: molta terra e ricchezza, ma poca felicità coniugale e nessun aiuto dal fratello maggiore.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 9,
+   "testo": "In 9ª: ricco, diligente, abile; malato nell'infanzia, poi felice; pellegrinaggi e osservanze religiose.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 10,
+   "testo": "In 10ª: libidinoso, onorato, colto, più mogli e molta ricchezza, ma privo di gioie dai figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 11,
+   "testo": "In 11ª: ogni ricchezza, sempre diligente, onorato e famoso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 2,
+   "in_casa": 12,
+   "testo": "In 12ª: avventuroso, privo di ricchezza e attratto dai beni altrui; il primogenito non lo rende felice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 1,
+   "testo": "In 1ª: ricchezza fatta da sé, incline al culto, valoroso e intelligente ma senza istruzione.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 2,
+   "testo": "In 2ª: corpulento, privo di coraggio, poco attivo, infelice; ambisce a mogli e beni altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 3,
+   "testo": "In 3ª: felicità dai fratelli, ricchezza e figli, allegro e molto felice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 4,
+   "testo": "In 4ª: felice, ricco e intelligente ma con una moglie malvagia.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 5,
+   "testo": "In 5ª: ha figli ed è virtuoso; se toccato da un malefico, la moglie è temibile.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 6,
+   "testo": "In 6ª: ostile ai fratelli, ricco, mal disposto verso lo zio materno e caro alla zia materna.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 7,
+   "testo": "In 7ª: serve il re; infelice nell'infanzia, felice a fine vita.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 8,
+   "testo": "In 8ª: ladro, vive servendo gli altri e muore alla porta del palazzo reale.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 9,
+   "testo": "In 9ª: privo della felicità paterna, fa fortuna tramite la moglie e gode di figli e piaceri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 10,
+   "testo": "In 10ª: ogni felicità e ricchezza propria; si prende cura di donne di cattiva condotta.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 11,
+   "testo": "In 11ª: guadagna sempre nel commercio, intelligente benché non letterato, avventuroso, serve gli altri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 3,
+   "in_casa": 12,
+   "testo": "In 12ª: spende in azioni malvagie, ha un padre cattivo ed è fortunato tramite una donna (la moglie).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 1,
+   "testo": "In 1ª: istruzione, virtù, ornamenti, terre, veicoli e felicità materna.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 2,
+   "testo": "In 2ª: piaceri, ogni ricchezza, vita familiare e onore; avventuroso e astuto.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 3,
+   "testo": "In 3ª: valoroso, con servitori, generoso, virtuoso, caritatevole, ricchezza propria, libero da malattie.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 4,
+   "testo": "In 4ª: ministro, ogni ricchezza, abile, virtuoso, onorato, colto, felice e ben disposto verso il coniuge.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 5,
+   "testo": "In 5ª: felice e amato da tutti, devoto a Viṣṇu, virtuoso, onorato, ricchezza propria.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 6,
+   "testo": "In 6ª: privo della felicità materna, irascibile, ladro e incantatore, indipendente nell'agire, mal disposto.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 7,
+   "testo": "In 7ª: molto istruito, rinuncia al patrimonio paterno, muto come in un'assemblea.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 8,
+   "testo": "In 8ª: privo di comodità domestiche e di felicità dai genitori; simile a un eunuco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 9,
+   "testo": "In 9ª: caro a tutti, devoto a Dio, virtuoso, onorato e ricco di ogni felicità.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 10,
+   "testo": "In 10ª: onori regali, alchimista, molto soddisfatto, piaceri e dominio dei cinque sensi.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 11,
+   "testo": "In 11ª: teme una malattia segreta; generoso, virtuoso, caritatevole e di aiuto agli altri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 4,
+   "in_casa": 12,
+   "testo": "In 12ª: privo di comodità domestiche, ha vizi, sciocco e indolente.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 1,
+   "testo": "In 1ª: dotto e con figli, ma avaro, tortuoso e ruba i beni altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 2,
+   "testo": "In 2ª: molti figli e ricchezza, capofamiglia onorato, legato alla moglie e famoso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 3,
+   "testo": "In 3ª: legato ai fratelli, pettegolo e avaro, sempre intento al proprio lavoro.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 4,
+   "testo": "In 4ª: felice, con felicità materna, ricchezza e intelligenza; re, ministro o precettore.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 5,
+   "testo": "In 5ª: ha figli se legato a un benefico, nessun figlio se legato a un malefico; in ogni caso virtuoso e caro agli amici.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 6,
+   "testo": "In 6ª: figli simili a nemici o li perde; oppure un figlio adottato o acquistato.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 7,
+   "testo": "In 7ª: onorato, molto religioso, felicità dai figli e di aiuto agli altri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 8,
+   "testo": "In 8ª: poca felicità dai figli, tosse e disturbi polmonari, irascibile e infelice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 9,
+   "testo": "In 9ª: principe o simile, autore di trattati, famoso e brillante nella sua stirpe.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 10,
+   "testo": "In 10ª: Raja-yoga, piaceri vari e grande fama.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 11,
+   "testo": "In 11ª: colto, amato, autore di trattati, molto abile, con molti figli e ricchezza.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 5,
+   "in_casa": 12,
+   "testo": "In 12ª: privo di felicità dai propri figli; ha un figlio adottato o acquistato.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 1,
+   "testo": "In 1ª: malaticcio ma famoso, ostile ai suoi, ricco, onorato, avventuroso e virtuoso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 2,
+   "testo": "In 2ª: avventuroso, famoso nella sua stirpe, vive in terre straniere, felice, oratore abile.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 3,
+   "testo": "In 3ª: irascibile, privo di coraggio, ostile ai fratelli, servitori disobbedienti.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 4,
+   "testo": "In 4ª: privo della felicità materna, intelligente, pettegolo, geloso, incostante e molto ricco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 5,
+   "testo": "In 5ª: finanze altalenanti, inimicizia con figli e amici; felice, egoista e gentile.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 6,
+   "testo": "In 6ª: ostile al gruppo dei parenti ma amico degli altri; felicità mediocre in ricchezza e simili.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 7,
+   "testo": "In 7ª: privo della felicità del matrimonio, ma famoso, virtuoso, onorato, avventuroso e ricco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 8,
+   "testo": "In 8ª: malaticcio, ostile, desidera i beni e le donne altrui, impuro.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 9,
+   "testo": "In 9ª: (verso incompleto nel testo) professione fluttuante; commercia in legname e pietre (edilizia).",
+   "incompleto": true
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 10,
+   "testo": "In 10ª: noto tra i suoi, poco rispettoso verso il padre, felice all'estero, oratore dotato.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 11,
+   "testo": "In 11ª: guadagna dai nemici, virtuoso, avventuroso, con poca felicità dai figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 6,
+   "in_casa": 12,
+   "testo": "In 12ª: spende sempre in vizi, ostile ai dotti e tormenta gli esseri viventi.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 1,
+   "testo": "In 1ª: va con le donne altrui, malvagio, abile, privo di coraggio e afflitto da disturbi 'ventosi' (vāta).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 2,
+   "testo": "In 2ª: molte mogli, guadagna tramite la moglie, tende a rimandare.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 3,
+   "testo": "In 3ª: perdita di figli; con difficoltà sopravvive un figlio; possibile nascita di una figlia che regge la famiglia.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 4,
+   "testo": "In 4ª: la moglie non è controllabile; ama la verità, intelligente, religioso; disturbi ai denti.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 5,
+   "testo": "In 5ª: onorato, dotato di tutte le virtù, sempre lieto e ricco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 6,
+   "testo": "In 6ª: moglie malaticcia, ostile a lei, irascibile e infelice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 7,
+   "testo": "In 7ª: felicità dalla moglie, coraggioso, abile, intelligente; unico difetto: disturbi vāta (reumatismi, artrite).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 8,
+   "testo": "In 8ª: privo di felicità coniugale; la moglie è malata, di cattivo carattere e disobbediente.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 9,
+   "testo": "In 9ª: unioni con molte donne, ben disposto verso la propria moglie, molte iniziative.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 10,
+   "testo": "In 10ª: moglie disobbediente, religioso, con ricchezza e figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 11,
+   "testo": "In 11ª: guadagna tramite la moglie, poca felicità dai figli, ha figlie.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 7,
+   "in_casa": 12,
+   "testo": "In 12ª: povertà, avarizia, vive di tessuti; la moglie è spendacciona.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 1,
+   "testo": "In 1ª: privo di benessere fisico e soggetto a ferite; ostile agli dèi e ai brāhmaṇa (i religiosi).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 2,
+   "testo": "In 2ª: privo di vigore, poca ricchezza e non recupera quanto perde.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 3,
+   "testo": "In 3ª: privo della felicità dai fratelli, indolente, senza servitori né forza.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 4,
+   "testo": "In 4ª: il bambino è privato della madre; senza casa, terre né felicità; tradisce gli amici.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 5,
+   "testo": "In 5ª: ottuso, pochi figli, longevo e ricco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 6,
+   "testo": "In 6ª: vince i nemici ma è afflitto da malattie; da piccolo rischia serpenti e acqua.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 7,
+   "testo": "In 7ª: due mogli; se con un malefico, crollo dell'attività o dei mezzi di vita.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 8,
+   "testo": "In 8ª: longevo; se debole, vita media, ladro, biasimevole e propenso a biasimare.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 9,
+   "testo": "In 9ª: tradisce la propria religione, eterodosso, moglie malvagia, ruba i beni altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 10,
+   "testo": "In 10ª: privo della felicità paterna, pettegolo e senza mezzi di vita (non si realizza se aspettato da un benefico).",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 11,
+   "testo": "In 11ª: con un malefico: povero e infelice da ragazzo, poi felice; con un benefico: longevo.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 8,
+   "in_casa": 12,
+   "testo": "In 12ª: spende in azioni malvagie e vita breve, soprattutto se c'è un malefico nella stessa casa.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 1,
+   "testo": "In 1ª: fortunato, onorato dal re, virtuoso, attraente, colto e stimato dal pubblico.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 2,
+   "testo": "In 2ª: erudito, caro a tutti, ricco, sensuale, felicità da moglie e figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 3,
+   "testo": "In 3ª: felicità dai fratelli, ricco, virtuoso e attraente.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 4,
+   "testo": "In 4ª: case, veicoli e felicità, ogni ricchezza, devoto alla madre.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 5,
+   "testo": "In 5ª: figli e prosperità, devoto agli anziani, audace, caritatevole e colto.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 6,
+   "testo": "In 6ª: prosperità scarsa, privo della felicità dai parenti materni, sempre tormentato dai nemici.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 7,
+   "testo": "In 7ª: felicità dopo il matrimonio, virtuoso e famoso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 8,
+   "testo": "In 8ª: non prospero e senza felicità dal fratello maggiore.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 9,
+   "testo": "In 9ª: grandi fortune, virtù e bellezza, molta felicità dai fratelli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 10,
+   "testo": "In 10ª: re o pari a un re, ministro o capo dell'esercito, virtuoso e amato da tutti.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 11,
+   "testo": "In 11ª: guadagni crescenti ogni giorno, devoto agli anziani, virtuoso e meritorio.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 9,
+   "in_casa": 12,
+   "testo": "In 12ª: perdita di fortuna, spende sempre in azioni auspicabili e si impoverisce per l'ospitalità.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 1,
+   "testo": "In 1ª: dotto, famoso, poeta; malattie nell'infanzia, poi felice e ricchezza in aumento.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 2,
+   "testo": "In 2ª: ricco, virtuoso, onorato dal re, caritatevole; felicità dal padre.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 3,
+   "testo": "In 3ª: felicità da fratelli e servitori, valoroso, virtuoso, eloquente e veritiero.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 4,
+   "testo": "In 4ª: felice, attento al bene della madre, signore di veicoli, terre e case, virtuoso e ricco.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 5,
+   "testo": "In 5ª: ogni forma di sapere, sempre lieto, ricco e con figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 6,
+   "testo": "In 6ª: privo della felicità paterna; abile ma senza ricchezza e tormentato dai nemici.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 7,
+   "testo": "In 7ª: felicità dalla moglie, intelligente, virtuoso, eloquente, veritiero e religioso.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 8,
+   "testo": "In 8ª: privo di buone azioni, longevo e incline a biasimare gli altri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 9,
+   "testo": "In 9ª: un nato di stirpe regale diventa re; un comune è pari a un re; ricchezza e felicità dai figli.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 10,
+   "testo": "In 10ª: abile in ogni lavoro, valoroso, veritiero e devoto agli anziani.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 11,
+   "testo": "In 11ª: ricchezza, felicità e figli; virtuoso, veritiero e sempre lieto.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 10,
+   "in_casa": 12,
+   "testo": "In 12ª: spende per i potenti, teme i nemici ed è preoccupato benché abile.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 1,
+   "testo": "In 1ª: genuino, ricco, felice, equanime, poeta, eloquente e sempre con guadagni.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 2,
+   "testo": "In 2ª: ogni ricchezza e successo, caritatevole, religioso e sempre felice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 3,
+   "testo": "In 3ª: abile in ogni lavoro, ricco, felicità dai fratelli; a volte dolori di gotta.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 4,
+   "testo": "In 4ª: guadagna dai parenti materni, compie pellegrinaggi, felicità di casa e terre.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 5,
+   "testo": "In 5ª: figli felici, istruiti e virtuosi; lui stesso religioso e felice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 6,
+   "testo": "In 6ª: afflitto da malattie, crudele, vive in terre straniere e tormentato dai nemici.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 7,
+   "testo": "In 7ª: guadagna dai parenti della moglie, generoso, virtuoso, sensuale e sottomesso al coniuge.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 8,
+   "testo": "In 8ª: rovesci nelle imprese, vive a lungo ma la moglie muore prima di lui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 9,
+   "testo": "In 9ª: fortunato, abile, veritiero, onorato dal re e agiato.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 10,
+   "testo": "In 10ª: onorato dal re, virtuoso, fedele alla religione, intelligente, veritiero, padrone dei sensi.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 11,
+   "testo": "In 11ª: riesce in tutte le imprese; istruzione e felicità crescono ogni giorno.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 11,
+   "in_casa": 12,
+   "testo": "In 12ª: spende sempre in buone azioni, sensuale, più mogli e si lega a stranieri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 1,
+   "testo": "In 1ª: spendaccione, debole di costituzione, disturbi flemmatici, privo di ricchezza e istruzione.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 2,
+   "testo": "In 2ª: spende sempre in azioni auspicabili, religioso, parla dolcemente, virtuoso e felice.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 3,
+   "testo": "In 3ª: privo della felicità dai fratelli, odia gli altri ed è egoista.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 4,
+   "testo": "In 4ª: privo della felicità materna; perde ogni giorno terre, veicoli e case.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 5,
+   "testo": "In 5ª: privo di figli e di istruzione; spende e compie pellegrinaggi per avere un figlio.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 6,
+   "testo": "In 6ª: inimicizie con i suoi, irascibile, peccatore, infelice, va con le donne altrui.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 7,
+   "testo": "In 7ª: spese per la moglie, nessuna felicità coniugale, privo di istruzione e forza.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 8,
+   "testo": "In 8ª: sempre guadagni, parla con affabilità, vita media e ricco di buone qualità.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 9,
+   "testo": "In 9ª: disonora gli anziani, ostile anche agli amici e intento solo ai propri fini.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 10,
+   "testo": "In 10ª: spese tramite i potenti e felicità paterna moderata.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 11,
+   "testo": "In 11ª: perdite, allevato da altri e a volte guadagna tramite altri.",
+   "incompleto": false
+  },
+  {
+   "signore_casa": 12,
+   "in_casa": 12,
+   "testo": "In 12ª: forti spese, privo di benessere fisico, irritabile e rancoroso.",
+   "incompleto": false
+  }
+ ]
+}

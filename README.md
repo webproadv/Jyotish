@@ -42,3 +42,7 @@ Una volta che il contenuto è su GitHub, il progetto Vercel verrà collegato al 
 ## Aggiornamenti futuri
 
 Ogni nuovo schema o strumento verrà aggiunto a questa stessa struttura (nuova pagina dentro `schemi/`, più un nuovo link nella `index.html`) e, una volta inviato su GitHub, sarà pubblicato automaticamente su `jyotish.vercel.app` ad ogni push sul branch `main`.
+
+## Analisi del tema natale
+
+`analisi.html` chiama le funzioni Python in `api/` (Vercel). Il motore sta in `jv/` (Swiss Ephemeris, regole del corso, brain). Dipendenze in `requirements.txt`. Prova locale del motore: `python3 jv/validate.py`.
