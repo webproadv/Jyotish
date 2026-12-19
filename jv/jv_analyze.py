@@ -79,6 +79,27 @@ class Carta:
                                     intensita='vicinissimo all\'ascendente: effetto molto potente' if o <= 3 else 'nello stesso segno dell\'ascendente',
                                     nota=f'{nodo} è sull\'ascendente e il segno dell\'ascendente è governato da {lum}: il docente lo legge come oscuramento del signore dell\'ascendente («eclissi», L42)'))
         return out
+    NODO_LUM = {'Rahu': 'Luna', 'Ketu': 'Sole'}
+    def oscuramenti(self):
+        """Regola del corso: Rahu oscura la Luna, Ketu oscura il Sole. Tre casi:
+        1) nodo e luminare nello stesso segno (eclissi: più sono vicini, più pesa);
+        2) il nodo sta in un segno governato dal luminare che oscura (es. Ketu in Leone): il luminare «padrone di casa» è oscurato;
+        3) il nodo è sul segno dell'ascendente e il luminare ne è signore (eclissi indiretta)."""
+        out = []
+        for nodo, lum in self.NODO_LUM.items():
+            if nodo not in self.pl or lum not in self.pl: continue
+            sn = self.pl[nodo]['segno']
+            if sn == self.pl[lum]['segno']:
+                o = round(dist(self.pl[lum]['lon'], self.pl[nodo]['lon']), 2)
+                out.append(dict(nodo=nodo, luminare=lum, caso='stesso segno', orbe=o, peso=(-3 if o <= 3 else -2 if o <= 6 else -1),
+                                testo=f"{nodo} oscura {lum}: stesso segno, orbe {o}° (eclissi)"))
+            elif lum in R.DOMICILIO[SEGNI[sn]]:
+                out.append(dict(nodo=nodo, luminare=lum, caso='nel segno del luminare', orbe=None, peso=-2,
+                                testo=f"{nodo} oscura {lum}: sta in {SEGNI[sn]}, segno governato da {lum}"))
+            if sn == self.asc and lum in R.DOMICILIO[SEGNI[self.asc]] and self.pl[lum]['segno'] != self.asc and sn != self.pl[lum]['segno'] and not any(x['nodo'] == nodo and x['caso'] == 'nel segno del luminare' for x in out):
+                out.append(dict(nodo=nodo, luminare=lum, caso='sull\'ascendente', orbe=round(dist(self.pl[nodo]['lon'], self.asc_lon), 2), peso=-1,
+                                testo=f"{nodo} è sull'ascendente governato da {lum}: oscura il signore dell'ascendente"))
+        return out
     def combustione(self, p):
         if p not in R.COMBUST: return None
         orb_d, orb_r = R.COMBUST[p]
@@ -104,8 +125,11 @@ class Carta:
             F.append((-1, 'retrogrado: funziona male (benefico → in parte malefico; malefico → più malefico)', 'corso R013'))
         if d['casa'] in R.DUSTHANA: F.append((-1, f"in {ordinale(d['casa'])} casa (dusthāna): casa che limita e va oltrepassata", 'corso L25/L30/L43'))
         if d['casa'] in R.KENDRA: F.append((1, f"in {ordinale(d['casa'])} casa (kendra): mantiene forza nel tempo", 'corso L20/L46'))
+        osc = [x for x in self.oscuramenti() if x['luminare'] == p]
+        for x in osc: F.append((x['peso'], x['testo'], 'corso L42/L47 (Rahu oscura la Luna, Ketu il Sole)'))
         for q, o in self.congiunzioni(p):
             if q == p: continue
+            if any(x['nodo'] == q and x['caso'] == 'stesso segno' for x in osc): continue
             peso = 0
             if q in R.AFFLITTORI and p not in ('Rahu','Ketu'): peso = -2 if o <= 3 else -1
             elif q in R.BENEFICI: peso = 1
@@ -229,6 +253,8 @@ class Carta:
                 infl = 'positiva (signore forte)'
             elif fl['livello'] in ('debole','compromesso'):
                 infl = 'negativa: signore debole/compromesso, non sostiene ciò che ospita'
+            if p in self.NODO_LUM and self.NODO_LUM[p] == L:
+                infl = f'negativa: {p} oscura {L}, signore del segno in cui sta' + (f'; anche se {L} è {fl["livello"]}, il nodo ne offusca la luce e non ne riceve sostegno' if fl['livello'] in ('forte', 'buono') else '; il signore non può sostenerlo')
             disp.append(dict(pianeta=L, dove=self.pos(L), forza=fl['livello'], natura=R.NATURA[L], influenza=infl, fattori=fl['fattori']))
         cosign = []
         for L in cg_nat:
@@ -245,6 +271,8 @@ class Carta:
         if casa in (1,2,4,7,8,12) and p == 'Marte': dosha.append('Maṅgala/Kuja-doṣa tradizionale: Marte in ' + ordinale(casa) + ' dal Lagna (annotazione; il corso lo estende ai malefici in 7ª)')
         for e in self.eclissi():
             if p in (e['luminare'], e['nodo']): dosha.append(f"eclissi {e['tipo']}: {e['luminare']} + {e['nodo']} nello stesso segno (orbe {e['orbe']}°) — {e['nota']}")
+        for x in self.oscuramenti():
+            if p in (x['nodo'], x['luminare']) and x['caso'] != 'stesso segno': dosha.append('oscuramento: ' + x['testo'])
         return dict(pianeta=p, segno=seg, gradi=round(d['gradi'],2), casa=casa, stato=d['stato'], natura=R.NATURA[p], dignita=dg[0], dignita_testo=dg[1],
                     divergenze_bphs=R.note_divergenza_bphs(p, seg), forza=f, casa_info=dict(significato=R.CASE[casa]['significato'], gruppo=R.GRUPPO[casa], kendra=casa in R.KENDRA, dusthana=casa in R.DUSTHANA,
                     segno_casa=self.segno_casa(casa), segno_naturale=SEGNI[casa-1]),
@@ -275,7 +303,7 @@ class Carta:
         pian = {p: self.analisi_pianeta(p) for p in ORDINE if p in self.pl}
         lagna_lords = [L for L in R.DOMICILIO[SEGNI[self.asc]] ] + [L for L in R.DOMICILIO['Ariete']]
         return dict(nome=self.nome, lagna=SEGNI[self.asc], asc_gradi=round(self.asc_lon % 30, 2), case=casi, pianeti=pian, dipendenze=dip, prime4_compromesse=compr,
-                    atma_karaka=self.atma_karaka(), eclissi=self.eclissi(), nodi_karmici=self.nodi_karmici(pian, casi))
+                    atma_karaka=self.atma_karaka(), eclissi=self.eclissi(), oscuramenti=self.oscuramenti(), nodi_karmici=self.nodi_karmici(pian, casi))
 
     # ---------- convergenze: pochi fattori che si ripetono (L42: «da tante tendenze a due-tre nodi karmici»)
     def nodi_karmici(self, pian, casi):
