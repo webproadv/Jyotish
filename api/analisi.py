@@ -2,7 +2,7 @@
 import sys, os, json, datetime as dt
 from http.server import BaseHTTPRequestHandler
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'jv'))
-from jv_calc import calcola, trova_luogo
+from jv_calc import calcola, trova_luogo, geocodifica_online
 from jv_report import rapporto, dati_grafico
 from jv_calc import calc_navamsha
 from jv_analyze import carta_da_calcolo
@@ -28,6 +28,10 @@ def esegui(d):
         nome = (d.get('luogo') or '').strip()
         if not nome: raise ValueError('Indica il luogo di nascita.')
         cand = trova_luogo(nome.split(',')[0].strip(), (nome.split(',')[1].strip() if ',' in nome and len(nome.split(',')[1].strip()) == 2 else None))
+        if not cand:
+            cc2 = nome.split(',')[1].strip() if ',' in nome and len(nome.split(',')[1].strip()) == 2 else None
+            g = geocodifica_online(nome.split(',')[0].strip(), cc2)
+            if g: cand = [g]
         if not cand: raise ValueError(f'Luogo «{nome}» non trovato. Prova con il nome della città più vicina o inserisci le coordinate.')
         c = cand[0]; lat, lon, tz, luogo = c['lat'], c['lon'], c['tz'], f"{c['nome']} ({c['paese']})"
     c = calcola(data, ora, lat, lon, tz, ayanamsha=ay, nodo=nodo)
