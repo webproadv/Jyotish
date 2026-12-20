@@ -43,6 +43,30 @@ def trova_luogo(nome, paese=None):
             out.append(dict(nome=n, paese=cc, lat=lat, lon=lon, tz=tz, pop=pop))
     return sorted(out, key=lambda x:-x['pop'])
 
+def geocodifica_online(nome, paese=None, timeout=8):
+    """Per i luoghi non presenti nell'elenco: cerca le coordinate su OpenStreetMap (Nominatim) e prende il fuso della città più vicina dell'elenco (stesso paese)."""
+    import json, math, urllib.request, urllib.parse
+    q = nome + (', ' + paese if paese else '')
+    url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode({'q': q, 'format': 'jsonv2', 'limit': 1, 'addressdetails': 1, 'accept-language': 'it'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'JyotishVedanga/1.0 (https://jyotishvedanga.vercel.app)'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r: res = json.load(r)
+    except Exception:
+        return None
+    if not res: return None
+    x = res[0]; lat, lon = float(x['lat']), float(x['lon']); cc = (x.get('address', {}).get('country_code') or '').upper()
+    def dist(a, b, c, d):
+        p = math.pi / 180; h = math.sin((c-a)*p/2)**2 + math.cos(a*p)*math.cos(c*p)*math.sin((d-b)*p/2)**2
+        return 2 * 6371 * math.asin(math.sqrt(h))
+    best = None
+    for n, c_, la, lo, tz, pop, al in _luoghi():
+        if cc and c_ != cc: continue
+        dd = dist(lat, lon, la, lo)
+        if best is None or dd < best[0]: best = (dd, tz, n)
+    if not best: return None
+    nome_ok = x.get('name') or nome
+    return dict(nome=nome_ok, paese=cc or '??', lat=round(lat, 4), lon=round(lon, 4), tz=best[1], vicina=best[2], km=round(best[0]))
+
 def cerca_prefisso(prefisso, n=8):
     q = _norm(prefisso); out=[]
     inv = [it for it, en in ALIAS_IT.items() if it.startswith(q) and it != en]
