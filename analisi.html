@@ -60,6 +60,8 @@
   #diamante .hn{font:600 13px 'JetBrains Mono',monospace;fill:var(--ink-faint);text-anchor:middle}
   #diamante .sg{font:400 30px "Noto Sans Symbols 2","Source Sans 3",sans-serif;fill:var(--ink-faint);text-anchor:middle}
   #diamante .pl{font:600 13.5px "Source Sans 3",sans-serif;fill:var(--ink);text-anchor:middle}
+  #diamante .pl.sm{font-size:11.5px}
+  #diamante .pl.sm .sy{font-size:14px}
   #diamante .pl.r{fill:var(--warn)}
   #diamante .as{font:700 13.5px "Source Sans 3",sans-serif;fill:var(--accent);text-anchor:middle}
   #diamante .sy{font:400 20px "Noto Sans Symbols 2",sans-serif}
@@ -182,15 +184,19 @@ function diamante(g){
   el('polygon',{points:[T,R,B,L].map(p=>p.x+','+p.y).join(' '),class:'ln'});
   g.case.forEach(h=>{
     const pts=POLY[h.n], c={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};
-    const grande=[1,4,7,10].includes(h.n), top=c.y-(grande?44:8);
+    const grande=[1,4,7,10].includes(h.n);
+    const righe=[]; if(h.n===1) righe.push(['Asc '+g.asc_gms,'as','']);
+    h.pianeti.forEach(p=>righe.push([p.gms+(p.r?' ℞':''),p.r?'pl r':'pl',p.simbolo+TX]));
+    const n=righe.length, fitto=!grande&&n>2, lh=fitto?16:22;
+    let top,y0;
+    if(grande){top=c.y-44; y0=c.y-10}
+    else if(fitto){const H=34+n*lh, bt=c.y-H/2-8; top=bt+24; y0=bt+34+lh*.75}
+    else {top=c.y-8; y0=c.y+24}
     el('text',{x:c.x,y:top,class:'sg'},ZOD[h.segno-1]+TX);
     const nx=c.x-(grande?40:32), ny=top-9; el('circle',{cx:nx,cy:ny,r:12,class:'hc'}); el('text',{x:nx,y:ny+4.5,class:'hn'},h.n);
     const tp=TIPI.filter(t=>t.case.includes(h.n));
     tp.forEach((t,i)=>el('text',{x:c.x+34+i*17,y:top-6,class:'ty '+t.c},t.s+TX));
-    const righe=[]; if(h.n===1) righe.push(['Asc '+g.asc_gms,'as','']);
-    h.pianeti.forEach(p=>righe.push([p.gms+(p.r?' ℞':''),p.r?'pl r':'pl',p.simbolo+TX]));
-    const lh=22, y0=c.y-(grande?10:-24);
-    righe.forEach((r,i)=>{const t=el('text',{x:c.x,y:y0+i*lh,class:r[1]});
+    righe.forEach((r,i)=>{const t=el('text',{x:c.x,y:y0+i*lh,class:r[1]+(fitto?' sm':'')});
       if(r[2]){const a=document.createElementNS(NS,'tspan');a.setAttribute('class','sy');a.textContent=r[2]+' ';t.appendChild(a)}
       t.appendChild(document.createTextNode(r[0]))});
   });
