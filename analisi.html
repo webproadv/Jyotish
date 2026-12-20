@@ -64,6 +64,15 @@
   #diamante .as{font:700 13.5px "Source Sans 3",sans-serif;fill:var(--accent);text-anchor:middle}
   #diamante .sy{font:400 20px "Noto Sans Symbols 2",sans-serif}
   #diamante .cap{font-size:.8rem;color:var(--ink-faint);margin:.4rem 0 0}
+  :root{--dh:#d9a21b;--ar:#3f9d6b;--ka:#d3566e;--mo:#6c63c7}
+  #diamante .f-dh{fill:var(--dh);fill-opacity:.2}#diamante .f-ar{fill:var(--ar);fill-opacity:.2}#diamante .f-ka{fill:var(--ka);fill-opacity:.2}#diamante .f-mo{fill:var(--mo);fill-opacity:.2}
+  #diamante .ty{font:400 15px "Noto Sans Symbols 2","Source Sans 3",sans-serif;text-anchor:middle;fill:var(--ink-soft)}
+  #diamante .t-d{fill:#c0392b}#diamante .t-m{fill:#8e44ad}#diamante .t-u{fill:#2e86c1}
+  #legenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.4rem 1rem;margin:.9rem auto 0;max-width:620px;text-align:left;font-size:.82rem;color:var(--ink-soft)}
+  #legenda b{color:var(--ink)}#legenda .sw{display:inline-block;width:.95rem;height:.95rem;border-radius:3px;vertical-align:-2px;margin-right:.4rem;border:1px solid var(--line-strong)}
+  #legenda .lg{font-size:1rem;display:inline-block;width:1.2rem;text-align:center;font-family:"Noto Sans Symbols 2",sans-serif}
+  #rubrica{display:flex;flex-direction:column;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;box-shadow:var(--shadow);margin-bottom:1rem}
+  #rubrica>div{display:flex;gap:.6rem;align-items:flex-end;flex-wrap:wrap}#rubrica label{flex:1 1 220px}#rubrica .hint{margin:0}#rubrica[hidden],#rubrica div[hidden]{display:none}
   .nota{font-size:.82rem;color:var(--ink-faint);margin-top:2rem}
   html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}main{overflow-x:clip}
   #risultato{overflow-wrap:anywhere}#risultato h2,#risultato h3{scroll-margin-top:4.2rem}
@@ -100,6 +109,11 @@
   <a class="back" href="index.html">← Torna alla home</a>
 </header>
 <main>
+  <section id="rubrica" aria-label="Persone">
+    <div id="r-blocca"><label>Persone di interesse (codice di accesso)<input id="r-codice" type="password" inputmode="numeric" autocomplete="off" placeholder="codice"></label><button class="sec" id="r-sblocca" type="button">Sblocca</button></div>
+    <div id="r-elenco" hidden><label>Persone di interesse<select id="r-sel"><option value="">— scegli una persona —</option></select></label><button class="sec" id="r-esci" type="button">Esci</button></div>
+    <p class="hint" id="r-msg">I dati delle persone non sono nel sito pubblico: si leggono solo con il codice.</p>
+  </section>
   <form id="f" autocomplete="off">
     <label>Nome (facoltativo)<input name="nome" maxlength="80"></label>
     <label>Data di nascita<input type="date" name="data" required min="1800-01-01" max="2100-12-31"></label>
@@ -118,7 +132,17 @@
     <div class="wide"><button id="go" type="submit">Calcola l'analisi</button> <span class="hint">L'ora esatta è decisiva: pochi minuti possono cambiare ascendente, nakṣatra e daśā.</span></div>
   </form>
   <div id="stato" role="status"></div>
-  <section id="diamante"><h2 id="dtit"></h2><svg id="dsvg" viewBox="0 0 640 640" role="img" aria-label="Diamante nord-indiano"></svg><p class="cap">Diamante nord-indiano: la casa 1 è in alto al centro e le case seguono in senso antiorario; in ogni casa il numero cerchiato è la casa e il simbolo grande è il segno; i pianeti hanno gradi, primi e secondi nel segno. ℞ = retrogrado.</p></section>
+  <section id="diamante"><h2 id="dtit"></h2><svg id="dsvg" viewBox="0 0 640 640" role="img" aria-label="Diamante nord-indiano"></svg><div id="legenda" aria-label="Legenda">
+    <div><span class="sw" style="background:color-mix(in srgb,var(--dh) 35%,transparent)"></span><b>Dharma</b> · case 1, 5, 9 (identità, scopo)</div>
+    <div><span class="sw" style="background:color-mix(in srgb,var(--ar) 35%,transparent)"></span><b>Artha</b> · case 2, 6, 10 (mezzi, lavoro)</div>
+    <div><span class="sw" style="background:color-mix(in srgb,var(--ka) 35%,transparent)"></span><b>Kama</b> · case 3, 7, 11 (desiderio, relazioni)</div>
+    <div><span class="sw" style="background:color-mix(in srgb,var(--mo) 35%,transparent)"></span><b>Mokṣa</b> · case 4, 8, 12 (radici, liberazione)</div>
+    <div><span class="lg">◆&#xFE0E;</span><b>Kendra</b> · 1, 4, 7, 10 (angolari, sostegno)</div>
+    <div><span class="lg">▲&#xFE0E;</span><b>Trikoṇa</b> · 1, 5, 9 (trigoni, fortuna)</div>
+    <div><span class="lg" style="color:#c0392b">✖&#xFE0E;</span><b>Dusthāna</b> · 6, 8, 12 (da oltrepassare)</div>
+    <div><span class="lg" style="color:#2e86c1">↗&#xFE0E;</span><b>Upachaya</b> · 3, 6, 10, 11 (migliorano nel tempo)</div>
+    <div><span class="lg" style="color:#8e44ad">☠&#xFE0E;</span><b>Māraka</b> · 2, 7 (case della «morte»)</div>
+  </div><p class="cap">Diamante nord-indiano: la casa 1 è in alto al centro e le case seguono in senso antiorario; in ogni casa il numero cerchiato è la casa, il simbolo grande è il segno, il colore è lo scopo (dharma, artha, kama, mokṣa) e i simboli piccoli sono il tipo di casa (vedi legenda); i pianeti hanno gradi, primi e secondi nel segno. ℞ = retrogrado.</p></section>
   <div id="riep"></div>
   <div class="azioni" id="azioni"><button class="sec" id="stampa" type="button">Stampa / salva PDF</button><button class="sec" id="scarica" type="button">Scarica Markdown</button></div>
   <div id="fab"><button type="button" id="fab-su" aria-label="Torna su">↑</button><button type="button" id="fab-ind">☰ Indice</button></div>
@@ -144,12 +168,15 @@ $('#f').addEventListener('submit',async e=>{
   $('#go').disabled=false;
 });
 const ZOD=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'], TX='\uFE0E';
+const TIPI=[{s:'◆',c:'t-k',case:[1,4,7,10]},{s:'▲',c:'t-t',case:[1,5,9]},{s:'✖',c:'t-d',case:[6,8,12]},{s:'↗',c:'t-u',case:[3,6,10,11]},{s:'☠',c:'t-m',case:[2,7]}];
 function diamante(g){
   const NS='http://www.w3.org/2000/svg', S=600, O=20, pt=(a,b)=>({x:O+a*S,y:O+b*S});
   const T=pt(.5,0),R=pt(1,.5),B=pt(.5,1),L=pt(0,.5),TL=pt(0,0),TR=pt(1,0),BR=pt(1,1),BL=pt(0,1),C=pt(.5,.5),P1=pt(.75,.25),P2=pt(.25,.25),P3=pt(.75,.75),P4=pt(.25,.75);
   const POLY={1:[T,P1,C,P2],2:[TL,T,P2],3:[TL,P2,L],4:[L,P2,C,P4],5:[BL,P4,L],6:[BL,B,P4],7:[B,P4,C,P3],8:[BR,B,P3],9:[BR,P3,R],10:[R,P3,C,P1],11:[TR,P1,R],12:[TR,T,P1]};
   const svg=$('#dsvg'); svg.innerHTML='';
   const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.appendChild(e);return e};
+  const GR={1:'dh',5:'dh',9:'dh',2:'ar',6:'ar',10:'ar',3:'ka',7:'ka',11:'ka',4:'mo',8:'mo',12:'mo'};
+  for(let n=1;n<=12;n++) el('polygon',{points:POLY[n].map(p=>p.x+','+p.y).join(' '),class:'f-'+GR[n]});
   el('rect',{x:O,y:O,width:S,height:S,class:'ln'});
   el('line',{x1:TL.x,y1:TL.y,x2:BR.x,y2:BR.y,class:'ln'}); el('line',{x1:TR.x,y1:TR.y,x2:BL.x,y2:BL.y,class:'ln'});
   el('polygon',{points:[T,R,B,L].map(p=>p.x+','+p.y).join(' '),class:'ln'});
@@ -158,6 +185,8 @@ function diamante(g){
     const grande=[1,4,7,10].includes(h.n), top=c.y-(grande?44:8);
     el('text',{x:c.x,y:top,class:'sg'},ZOD[h.segno-1]+TX);
     const nx=c.x-(grande?40:32), ny=top-9; el('circle',{cx:nx,cy:ny,r:12,class:'hc'}); el('text',{x:nx,y:ny+4.5,class:'hn'},h.n);
+    const tp=TIPI.filter(t=>t.case.includes(h.n));
+    tp.forEach((t,i)=>el('text',{x:c.x+34+i*17,y:top-6,class:'ty '+t.c},t.s+TX));
     const righe=[]; if(h.n===1) righe.push(['Asc '+g.asc_gms,'as','']);
     h.pianeti.forEach(p=>righe.push([p.gms+(p.r?' ℞':''),p.r?'pl r':'pl',p.simbolo+TX]));
     const lh=22, y0=c.y-(grande?10:-24);
@@ -185,6 +214,23 @@ $('#fab-ind').onclick=()=>toc0.classList.toggle('aperto');
 $('#fab-su').onclick=()=>{toc0.classList.remove('aperto');window.scrollTo({top:0,behavior:'smooth'})};
 toc0.addEventListener('click',e=>{if(e.target.tagName==='A') toc0.classList.remove('aperto')});
 document.addEventListener('click',e=>{if(toc0.classList.contains('aperto')&&!toc0.contains(e.target)&&!fab.contains(e.target)) toc0.classList.remove('aperto')});
+// ---- persone di interesse (dati sul server, protetti da codice)
+const RK='jv_codice';
+let PERS=[], daPersona=false;
+const rmsg=(t,e)=>{const m=$('#r-msg');m.textContent=t;m.style.color=e?'#b1503a':''};
+function riempi(){const s=$('#r-sel'); s.length=1; PERS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.nome+' · '+p.data.split('-').reverse().join('/');s.appendChild(o)});
+  $('#r-blocca').hidden=true; $('#r-elenco').hidden=false; rmsg('Scegli una persona: i dati si caricano nel modulo e l\'analisi parte da sola.')}
+async function sblocca(cod,auto){
+  try{const r=await fetch('/api/persone',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codice:cod})}), j=await r.json();
+    if(!r.ok||!j.ok){ if(auto){try{localStorage.removeItem(RK)}catch(_){}} return rmsg(j.errore||'Errore.',1)}
+    PERS=j.persone||[]; try{localStorage.setItem(RK,cod)}catch(_){} riempi()}catch(_){rmsg('Elenco non raggiungibile: riprova.',1)}}
+$('#r-sblocca').onclick=()=>{const c=$('#r-codice').value.trim(); if(c) sblocca(c,false)};
+$('#r-codice').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#r-sblocca').click()}});
+$('#r-esci').onclick=()=>{try{localStorage.removeItem(RK)}catch(_){} PERS=[]; $('#r-codice').value=''; $('#r-blocca').hidden=false; $('#r-elenco').hidden=true; rmsg('Codice dimenticato su questo dispositivo.')};
+$('#r-sel').onchange=e=>{const p=PERS[e.target.value]; if(!p) return; const f=$('#f').elements;
+  ['nome','data','ora','luogo','lat','lon','tz'].forEach(k=>{if(f[k]) f[k].value=p[k]??''}); daPersona=true; $('#f').requestSubmit()};
+$('#f').elements.luogo.addEventListener('input',()=>{if(daPersona){daPersona=false;['lat','lon','tz'].forEach(k=>$('#f').elements[k].value='')}});
+try{const c=localStorage.getItem(RK); if(c) sblocca(c,true)}catch(_){}
 $('#stampa').onclick=()=>window.print();
 $('#scarica').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='rashi-chakra_'+(ultimo.data||'tema')+'.md';a.click()};
 </script>

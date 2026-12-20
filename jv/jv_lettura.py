@@ -89,6 +89,153 @@ def tono(C, p):
     if s and pr: return 'ambivalente (sostegni e pressioni insieme)'
     return 'neutro'
 
+# ------------------------------------------------------------------ descrizioni discorsive: palesato o modificato
+VOLTI = {
+ 'Sole': ("individualità forte, centralità e senso di autorità", "ego ipertrofico, bisogno di conferme e dominanza"),
+ 'Luna': ("sensibilità, empatia e memoria affettiva che nutre", "dipendenza emotiva, umore instabile e ferite legate alla madre"),
+ 'Marte': ("coraggio, determinazione e capacità di separare ciò che non serve", "collera, impulsività e conflitto che distrugge"),
+ 'Mercurio': ("comunicazione, adattabilità e intelligenza di relazione", "dispersione, ambiguità e nervosismo"),
+ 'Giove': ("fiducia, senso di giustizia, guida ed espansione", "eccesso, dogmatismo e ottimismo ingenuo"),
+ 'Venere': ("armonia, capacità di legame e gusto", "attaccamento, dipendenza dall'approvazione e illusione affettiva"),
+ 'Saturno': ("rigore, responsabilità, resistenza e distacco lucido", "chiusura, privazione, freddezza e blocco"),
+ 'Rahu': ("ambizione che spinge oltre i confini e curiosità per l'ignoto", "illusione, ossessione e oscuramento"),
+ 'Ketu': ("distacco, intuizione spirituale e capacità di tagliare", "rotture traumatiche e svuotamento"),
+ 'Urano': ("originalità, libertà e intuito che rinnova", "rottura improvvisa, instabilità e ribellione"),
+ 'Nettuno': ("sensibilità sottile, ispirazione e compassione", "confusione, evasione e dissoluzione dei confini"),
+ 'Plutone': ("profondità, capacità di trasformare e di guardare l'ombra", "ossessione, controllo e crisi che inabissano"),
+}
+LUCE_ST = ('luce', 'prev_luce'); OMBRA_ST = ('ombra', 'prev_ombra')
+
+def _flat(t):
+    import re
+    t = t.split(': ')[0] if t.startswith('vicino al Sole') else t
+    t = re.sub(r"\s*\((?:[^()]*(?:aspetto|BPHS|\d+\.\d+°)[^()]*)\)", '', t)
+    t = re.sub(r"\s*\(([^()]*)\)", r" in \1" if t.startswith('in casa') or t.startswith('esaltato') or t.startswith('in esilio') or t.startswith('in caduta') else r" (\1)", t)
+    return t.replace('(molto vicino)', 'molto vicino').strip()
+
+def _peso(t):
+    t0 = t.lower()
+    if t0.startswith(('in casa propria', 'esaltato')): return 2
+    if t0.startswith(('in esilio', 'in caduta')): return 2
+    if 'oscura' in t0 or 'oscurato' in t0 or 'eclissi' in t0: return 2
+    if 'molto vicino' in t0 or '(1.' in t0 or '(0.' in t0 or '(2.' in t0 or '(3.' in t0: return 2
+    if t0.startswith('retrogrado'): return 1
+    return 1
+
+def esito(C, p):
+    """Come arriva un pianeta: luce / prev_luce / equilibrio / prev_ombra / ombra / neutro. Valutazione interna, non mostrata."""
+    c = condizione(C, p)
+    S = [x for x in c['sostegni'] if 'kendra' not in x]; P = c['pressioni']
+    ws = sum(_peso(x) for x in S); wp = sum(_peso(x) for x in P)
+    if p in ('Rahu', 'Ketu'): wp += 1
+    if p in ('Rahu', 'Ketu') and not S and not P:
+        return 'ombra', '', 'per sua natura agisce per oscuramento e distacco, senza nulla che ne attenui l\'effetto'
+    if not S and not P: st = 'neutro'
+    elif ws and not wp: st = 'luce'
+    elif wp and not ws: st = 'ombra'
+    elif ws >= wp + 2: st = 'prev_luce'
+    elif wp >= ws + 2: st = 'prev_ombra'
+    else: st = 'equilibrio'
+    S = sorted(S, key=lambda x: -_peso(x)); P = sorted(P, key=lambda x: -_peso(x))
+    return st, (_flat(_corto(S[0])) if S else ''), (_flat(_corto(P[0])) if P else '')
+
+def volto(C, p):
+    """Quale volto del pianeta si manifesta e che cosa lo modifica."""
+    luce, ombra = VOLTI[p]; st, s, pr = esito(C, p)
+    if st == 'luce': return f"{p} si manifesta nel suo volto migliore ({luce}), perché {s}"
+    if st == 'prev_luce': return f"in {p} prevale il lato positivo ({luce}), perché {s}; ma {pr} lo modifica e può farne affiorare {ombra}"
+    if st == 'equilibrio': return f"{p} oscilla tra due volti: {luce} (perché {s}) e {ombra} (perché {pr})"
+    if st == 'prev_ombra': return f"in {p} emerge soprattutto il lato difficile ({ombra}), perché {pr}; il sostegno ({s}) attenua ma non rovescia il quadro"
+    if st == 'ombra': return f"{p} porta soprattutto il lato difficile ({ombra}), perché {pr}; le qualità ({luce}) restano possibili ma non si manifestano da sole"
+    return f"{p} agisce in modo diretto ({luce}); il lato d'ombra ({ombra}) si accende solo se altre forze lo spingono"
+
+def _items(txt, n=3):
+    parti = [x.strip().rstrip('.') for x in (txt or '').replace(' — ', '; ').split(';') if x.strip()]
+    parti = [p[0].lower() + p[1:] if p and not p[:2].isupper() else p for p in parti]
+    return ', '.join(parti[:n])
+
+def _segno_testo(C, n, nome_seg, lord_list, nat=False):
+    a = R.SEGNO_ATTR[nome_seg]; tr = _items(a.get('tratti'), 3); om = _items(a.get('ombra'), 2)
+    stati = [(L,) + esito(C, L) for L in lord_list if L in C.pl]
+    pre = f"il segno naturale {nome_seg}" if nat else f"il segno {nome_seg}"
+    if not stati: return f"{pre} porta {tr}."
+    sig = lista(x[0] for x in stati)
+    luci = [x for x in stati if x[1] in LUCE_ST]; ombre = [x for x in stati if x[1] in OMBRA_ST]; altri = [x for x in stati if x[1] in ('equilibrio', 'neutro')]
+    if luci and not ombre and not altri:
+        return f"{pre} porta {tr}, e il suo signore ({sig}) sta bene ({luci[0][2]}): questi tratti si palesano con chiarezza."
+    if ombre and not luci and not altri:
+        return f"{pre} porta {tr}, ma il suo signore ({sig}) è in difficoltà ({ombre[0][3]}): i tratti faticano a palesarsi e prende spazio il lato d'ombra del segno ({om})."
+    ps = [x[2] for x in stati if x[2]]; pp = [x[3] for x in stati if x[3]]
+    return f"{pre} porta {tr}; il suo signore ({sig}) però ha sostegni ({ps[0] if ps else 'pochi'}) e difficoltà ({pp[0] if pp else 'lievi'}) insieme: i tratti si vedono ma vengono modificati, e nelle situazioni di pressione affiora il lato d'ombra ({om})."
+
+def descrizione_casa(C, n):
+    seg = C.segno_casa(n); nat = SEGNI[n-1]; sl_seg, sl_nat = C.signori_casa(n)
+    par = []
+    t = _segno_testo(C, n, seg, [L for L in sl_seg if L in C.pl])
+    par.append(f"La {ordinale(n)} casa ({TEMA[n]}) cade in {seg}: " + t)
+    if nat != seg:
+        t2 = _segno_testo(C, n, nat, [L for L in sl_nat if L in C.pl and L not in sl_seg], nat=True)
+        par[-1] += ' Inoltre ' + t2
+    occ = C.occupanti(n)
+    if occ:
+        fr = []
+        for p in occ:
+            sh = [L for L in C.signori_casa(C.pl[p]['casa'])[0] if L != p and L in C.pl]
+            x = volto(C, p)
+            if sh:
+                st = esito(C, sh[0])[0]
+                x += f" (ombreggiato da {sh[0]}, che è {'sostenuto' if st in LUCE_ST else 'in difficoltà' if st in OMBRA_ST else 'ambivalente' if st == 'equilibrio' else 'senza modifiche forti'})"
+            fr.append(x[0].upper() + x[1:] + '.')
+        par.append("Chi abita la casa. " + ' '.join(fr))
+    else:
+        par.append("Nessun pianeta abita la casa: i suoi temi passano dai signori e da chi la aspetta.")
+    seen = set(); fl = []
+    for L in sl_seg + sl_nat:
+        if L in seen or L not in C.pl: continue
+        seen.add(L); X = C.pl[L]['casa']; st, s, pr = esito(C, L)
+        occX = C.occupanti(X, escludi=(L,))
+        dove = 'resta nella casa stessa' if X == n else f"porta i temi della casa in {ordinale(X)} ({TEMA[X]}{', con ' + lista(occX) if occX else ''})"
+        eff = {'luce': 'dove sta bene', 'prev_luce': 'dove prevalgono i sostegni', 'equilibrio': 'dove sostegni e difficoltà si equivalgono',
+               'prev_ombra': 'dove prevalgono le difficoltà', 'ombra': 'dove è in difficoltà', 'neutro': 'senza modifiche forti'}[st]
+        fl.append(f"{L} {dove}, {eff}")
+    if fl: par.append("Dove portano i signori. " + (lambda z: z[0].upper() + z[1:])('; '.join(fl)) + '.')
+    rel = []
+    for (casa, da, nota) in R.DIPENDENZE:
+        if casa == n:
+            o = C.occupanti(da); rel.append(f"dipende dalla {ordinale(da)} ({TEMA[da]}; {'vi stanno ' + lista(o) if o else 'vuota'})")
+    am = [q for q, o in C.aspetti_su_casa(n) if q in MALEFICI]; ab = [q for q, o in C.aspetti_su_casa(n) if q in BENEFICI]
+    if am: rel.append(f"è premuta da {lista(am)}")
+    if ab: rel.append(f"è sostenuta da {lista(ab)}")
+    for k in [k for k in R.KARAKA_CASA.get(n, []) if k in C.pl][:2]:
+        st = esito(C, k)[0]
+        rel.append(f"il suo significatore naturale {k} {'sta bene' if st in LUCE_ST else 'è in difficoltà' if st in OMBRA_ST else 'è ambivalente' if st == 'equilibrio' else 'non ha modifiche forti'}")
+    if rel: par.append("Relazioni con il resto del tema. La casa " + '; '.join(rel) + '.')
+    pal, mod = [], []
+    for L in dict.fromkeys(sl_seg + sl_nat + occ):
+        if L not in C.pl: continue
+        st = esito(C, L)[0]
+        if st in LUCE_ST: pal.append(L)
+        elif st in OMBRA_ST or st == 'equilibrio': mod.append(L)
+    if pal or mod:
+        s_ = "In sintesi, "
+        if pal: s_ += f"ciò che portano {lista(pal)} si palesa con più chiarezza"
+        if pal and mod: s_ += ", mentre "
+        if mod: s_ += f"ciò che portano {lista(mod)} arriva modificato, e spesso nel suo lato d'ombra"
+        s_ += ". La casa va letta tenendo insieme ciò che il segno promette e ciò che le forze che la attraversano le concedono davvero."
+        par.append(s_)
+    return '\n\n'.join(par)
+
+def descrizione_pianeta(C, p):
+    d = C.pl[p]; casa = d['casa']; seg = SEGNI[d['segno']]
+    t = volto(C, p)[0].upper() + volto(C, p)[1:] + '.'
+    sh = [L for L in C.signori_casa(casa)[0] if L != p and L in C.pl]
+    if sh:
+        st = esito(C, sh[0])[0]
+        t += f" Sta in {seg}, in {ordinale(casa)} casa ({TEMA[casa]}); il signore {sh[0]} lo ombreggia e, " + ('essendo sostenuto, ne favorisce l\'espressione' if st in LUCE_ST else 'essendo in difficoltà, ne devia l\'espressione' if st in OMBRA_ST else 'essendo ambivalente, ne rende l\'espressione incostante' if st == 'equilibrio' else 'senza modifiche forti, non ne cambia il carattere') + '.'
+    gov = C.case_governate(p)
+    if gov: t += f" Governa {case_txt(gov)} ({lista(TEMA[h] for h in gov)}): quello che accade a {p} si riflette su queste aree."
+    return t
+
 # ------------------------------------------------------------------ una casa
 def forze_casa(C, n):
     """Liste (testo) di ciò che sostiene e di ciò che preme sulla casa, con le motivazioni."""
@@ -234,6 +381,8 @@ def lettura_casa(C, n, calc0=None):
     if P: out.append("- Pressioni: " + '; '.join(P) + '.')
     out.append('')
     out.append(f"**Nodo di lettura**: {nodo_casa(C, n)}\n")
+    out.append("**Descrizione della casa** (dopo aver messo in relazione tutti gli elementi sopra)\n")
+    out.append(descrizione_casa(C, n) + '\n')
     return '\n'.join(out)
 
 # ------------------------------------------------------------------ un pianeta
@@ -277,6 +426,8 @@ def lettura_pianeta(C, p, calc0=None, d9m=False):
         if steps and any('in 1ª casa' in (s.get('nota') or '') for s in path):
             out.append("- **Catena di governo (metodo del docente)**: " + ' → '.join(f"{s['passo']} → {s['verso']} ({s['dove']})" for s in steps) + " → il cerchio si chiude in 1ª casa: l'esito ricade sull'identità."); break
     out.append(f"- **Significatore naturale (corso)**: {R.KARAKA_PIANETA.get(p, '—')}.\n")
+    out.append('**Descrizione**\n')
+    out.append(descrizione_pianeta(C, p) + '\n')
     return '\n'.join(out)
 
 # ------------------------------------------------------------------ relazioni fra case
@@ -332,13 +483,8 @@ def sintesi(C, A, calc0, d9m, dasha):
     ap(f"Il quadro è ricavato dalle relazioni descritte nelle sezioni precedenti ({nm}). Ogni punto indica da quali relazioni nasce; non è una predizione e non sostituisce la lettura di un astrologo.\n")
     lag = SEGNI[C.asc]; sa = R.SEGNO_ATTR[lag]; l_seg, l_nat = C.signori_casa(1)
     ap(f"### 1. L'impronta di base: ascendente {lag}\n")
-    ap(f"- **Come si percepisce l'individuo** (tratti del segno, corso): {sa.get('tratti','')}. L'ombra del segno: {sa.get('ombra','')}.")
-    ap(f"- **Di cui ha bisogno**: {sa.get('manca','')}.")
-    sv = []
-    for L in dict.fromkeys(l_seg + l_nat):
-        if L in C.pl: sv.append(f"{L} (in {ordinale(C.pl[L]['casa'])} casa; {frase_breve(C, L)})")
-    o1 = C.occupanti(1)
-    ap(f"- **Perché**: l'ascendente è governato da {lista(sv)}. " + (f"In 1ª casa {'sta' if len(o1)==1 else 'stanno'} {lista(o1)}, che {'colora' if len(o1)==1 else 'colorano'} direttamente il modo di essere (L47)." if o1 else "La 1ª casa è vuota: il temperamento si legge soprattutto dai signori."))
+    ap(descrizione_casa(C, 1)); ap('')
+    ap(f"*Di cui il segno ha bisogno (corso): {sa.get('manca','')}.*")
     ap('')
     ln = C.pl['Luna']; sl = C.pl['Sole']
     ap("### 2. Emotività e identità: Luna, Sole, Ātma-kāraka\n")
