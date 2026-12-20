@@ -31,9 +31,12 @@ def _luoghi():
 
 def _norm(s): return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c)!='Mn').strip()
 
+ALIAS_IT = {'roma':'rome','napoli':'naples','milano':'milan','torino':'turin','firenze':'florence','venezia':'venice','genova':'genoa',
+            'padova':'padua','mantova':'mantua','siracusa':'syracuse','la spezia':'la spezia','pisa':'pisa'}
+
 def trova_luogo(nome, paese=None):
     """Cerca una città (elenco GeoNames incluso). Restituisce i candidati ordinati per popolazione."""
-    q = _norm(nome); out=[]
+    q = _norm(nome); q = ALIAS_IT.get(q, q); out=[]
     for n,cc,lat,lon,tz,pop,al in _luoghi():
         if q == _norm(n) or q in al.split('|'):
             if paese and cc.lower()!=paese.lower(): continue
@@ -42,6 +45,8 @@ def trova_luogo(nome, paese=None):
 
 def cerca_prefisso(prefisso, n=8):
     q = _norm(prefisso); out=[]
+    inv = [it for it, en in ALIAS_IT.items() if it.startswith(q) and it != en]
+    if inv: q = ALIAS_IT[inv[0]]
     if len(q) < 2: return out
     for nm,cc,lat,lon,tz,pop,al in _luoghi():
         if _norm(nm).startswith(q) or any(a.startswith(q) for a in al.split('|')):
