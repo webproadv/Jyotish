@@ -1,6 +1,6 @@
 # Regole del docente (lezione del 20/12/2026, dal minuto 23:14)
 
-Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura del Rāśi e del Navāṃśa di Adolf). Le regole sono scritte in forma generale e implementate in `jv/jv_docente.py`. Hanno priorità sulle formulazioni del BPHS.
+Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura del Rāśi e del Navāṃśa di Adolf). Le regole sono scritte in forma generale e implementate in `jv/jv_docente.py`.
 
 | ID | Minuto | Titolo | Enunciato |
 |---|---|---|---|
@@ -29,4 +29,3 @@ Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura d
 | D23 | 57:29 | Ascendente vargottama | Se l'ascendente è lo stesso nel Rāśi e nel Navāṃśa la natura profonda è fortemente quella del suo signore. |
 | D24 | 58:31 | Il Navāṃśa è l'essenza | Il Navāṃśa non è la kuṇḍalī: si legge in modo spirituale, come essenza nativa. Si cerca il signore dell'ascendente nel Navāṃśa e si risale ai signori dei segni in cui stanno i pianeti (Mercurio in Ariete → Marte in Bilancia → Venere). I pianeti determinanti nel Rāśi (qui Marte e Plutone) vanno confrontati con quelli del Navāṃśa: un malefico in esilio o con Ketu è depotenziato. |
 | D25 | 59:35 | Nativo della luce / degli abissi | Se nel Navāṃśa l'essenza è luminosa (signori benefici in domicilio) e nel Rāśi il quadro è abissale, la persona è nativa della luce che si è persa negli abissi: lo svadharma potrebbe essere quello di un ponte, ma non ha gli anticorpi per reggere l'impatto. |
-| D26 | 59:35 | Nel Navāṃśa niente retrogradi | Nel Navāṃśa la retrogradazione non conta: la carta si legge in modo spirituale. |

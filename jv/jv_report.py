@@ -124,7 +124,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     # ---------------- 5. D9
     if not d9m:
         ap("## 5. Navāṃśa (D9): l'essenza\n")
-        ap(f"Il Navāṃśa (ascendente **{A9['lagna']}**) si legge come essenza nativa e in modo spirituale; non è la kuṇḍalī (D24). I retrogradi contano anche qui (D26). Il Rāśi dice come ci si manifesta, il Navāṃśa che cosa si è.\n")
+        ap(f"Il Navāṃśa (ascendente **{A9['lagna']}**) si legge come essenza nativa e in modo spirituale; non è la kuṇḍalī (D24). Il Rāśi dice come ci si manifesta, il Navāṃśa che cosa si è.\n")
         ap(tab(['Pianeta', 'Rāśi', 'Navāṃśa', 'Casa D9', 'Dignità in D9', 'Vargottama'], [[p, PP[p]['segno_nome'], A9['pianeti'][p]['segno'], cs(A9['pianeti'][p]['casa']), A9['pianeti'][p]['dignita'] if A9['pianeti'][p]['dignita'] not in ('neutro', 'nd') else '', 'sì' if PP[p]['vargottama'] else ''] for p in ORDINE]))
         ess = LD.essenza_d9(C1, C9, A1, A9, PP)
     else:
@@ -137,7 +137,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap(tab(['Regola', 'Minuto', 'Titolo', 'Enunciato (dalla lezione)', 'Applicata a'], [list(r) for r in LD.tabella_regole()]))
     # ---------------- 7. limiti
     ap("## 7. Limiti e note metodologiche\n")
-    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole del docente**: D01–D26 vengono dalla lezione del 20/12/2026 sul tema di Adolf; sono scritte in forma generale ma sono nate su quel caso. Il docente avverte che «ogni tema è un caso a sé»: il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione del docente» sono sue inferenze psicologiche; il motore le propone solo se le condizioni del tema coincidono.\n- **Retrogradi**: contano sia nel Rāśi sia nel Navāṃśa: rallentano e ostacolano il contributo del pianeta, ma con spinta più intensa, interiore e ripetitiva (D26).\n")
+    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole del docente**: D01–D26 vengono dalla lezione del 20/12/2026 sul tema di Adolf; sono scritte in forma generale ma sono nate su quel caso. Il docente avverte che «ogni tema è un caso a sé»: il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione del docente» sono sue inferenze psicologiche; il motore le propone solo se le condizioni del tema coincidono.\n")
     if d9m: ap("- **Navāṃśa come carta principale**: segno e case sono quelli del Navāṃśa; nakṣatra, pāda e daśā restano quelli del Rāśi.\n")
     # ---------------- 8. sintesi
     ap("## 8. Sintesi finale\n")
