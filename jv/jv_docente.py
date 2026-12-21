@@ -34,7 +34,7 @@ REGOLE = {
  'D23': ('57:29', 'Ascendente vargottama', 'Se l\'ascendente è lo stesso nel Rāśi e nel Navāṃśa la natura profonda è fortemente quella del suo signore.'),
  'D24': ('58:31', 'Il Navāṃśa è l\'essenza', 'Il Navāṃśa non è la kuṇḍalī: si legge in modo spirituale, come essenza nativa. Si cerca il signore dell\'ascendente nel Navāṃśa e si risale ai signori dei segni in cui stanno i pianeti (Mercurio in Ariete → Marte in Bilancia → Venere). I pianeti determinanti nel Rāśi (qui Marte e Plutone) vanno confrontati con quelli del Navāṃśa: un malefico in esilio o con Ketu è depotenziato.'),
  'D25': ('59:35', 'Nativo della luce / degli abissi', 'Se nel Navāṃśa l\'essenza è luminosa (signori benefici in domicilio) e nel Rāśi il quadro è abissale, la persona è nativa della luce che si è persa negli abissi: lo svadharma potrebbe essere quello di un ponte, ma non ha gli anticorpi per reggere l\'impatto.'),
- 'D26': ('indicazione di Maurizio, 21/12/2026', 'Il retrogrado conta (anche nel Navāṃśa)', 'Un pianeta retrogrado va apparentemente nel verso opposto agli altri: rallenta e ostacola il contributo che potrebbe dare nelle case in cui sta e che governa e nei segni che governa. Vale sia nel Rāśi sia nel Navāṃśa.'),
+ 'D26': ('indicazione di Maurizio, 21/12/2026', 'Il retrogrado conta (anche nel Navāṃśa)', 'Un pianeta retrogrado va apparentemente nel verso opposto agli altri: rallenta e ostacola il contributo che potrebbe dare nelle case in cui sta e che governa e nei segni che governa. È anche più legato al passato (vāsanā e abitudini già formate). Vale sia nel Rāśi sia nel Navāṃśa.'),
 }
 
 DUSTHANA = {6, 8, 12}
@@ -308,7 +308,7 @@ def s_retrogradi(C, nome='Rāśi'):
             gov = sorted(set(_case_gov_ok(C, p)))
             t = f"**{p} retrogrado** ({nome}: {_sn(C, p)}, {_o(_casa(C, p))}): va apparentemente nel verso opposto agli altri e **rallenta e ostacola** il contributo che darebbe in {_o(_casa(C, p))} ({TEMA_BREVE[_casa(C, p)]})"
             if gov: t += f" e nelle case che governa ({_lista(_o(x) for x in gov)})"
-            t += "." + T('D26', f'{p} R ({nome})')
+            t += ". È inoltre **più legato al passato**: richiama schemi, abitudini e temi già vissuti piuttosto che aprire strade nuove." + T('D26', f'{p} R ({nome})')
             out.append(t)
     return out
 
@@ -365,7 +365,7 @@ def essenza_d9(C1, C9, A1, A9, P):
         out.append("**Lettura dell'essenza.** Il Navāṃśa non indica con chiarezza un'essenza solo luminosa o solo abissale: si legge come natura mista, da pesare con il Rāśi." + T('D25', 'essenza mista'))
     ess_retro = [p for p in dict.fromkeys([ls, l2, l3]) if p in C9.pl and _retro(C9, p)]
     if ess_retro and ess_ben:
-        out.append(f"Attenzione: {_lista(ess_retro)} {'è retrogrado' if len(ess_retro) == 1 else 'sono retrogradi'} nel Navāṃśa, quindi il contributo luminoso dell'essenza viene **rallentato e ostacolato** e fatica a esprimersi." + T('D26', 'essenza D9'))
+        out.append(f"Attenzione: {_lista(ess_retro)} {'è retrogrado' if len(ess_retro) == 1 else 'sono retrogradi'} nel Navāṃśa, quindi il contributo luminoso dell'essenza viene **rallentato e ostacolato**, fatica a esprimersi ed è più legato al passato." + T('D26', 'essenza D9'))
     r9 = s_retrogradi(C9, 'Navāṃśa')
     if r9: out += r9
     out.append("Il Navāṃśa va letto in modo spirituale, non come la kuṇḍalī." + T('D24'))
