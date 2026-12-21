@@ -101,7 +101,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     LD.USATE.clear()
     if not d9m:
         ap("## 2. Il profilo: come ragiona il docente\n")
-        ap("Si parte dal colpo d'occhio sui fattori principali, poi si mettono in relazione nodi, luminari, genitori, femminile e carattere, e solo alla fine si trae il quadro. Ogni affermazione porta tra parentesi la regola del docente (D01–D26) e il minuto della lezione in cui l'ha detta.\n")
+        ap("Si parte dal colpo d'occhio sui fattori principali, poi si mettono in relazione nodi, luminari, genitori, femminile e carattere, e solo alla fine si trae il quadro. Ogni affermazione porta tra parentesi la regola del docente (D01–D25) e il minuto della lezione in cui l'ha detta.\n")
         prof, pts = LD.profilo(C1, A1, C9, A9, PP)
         ap(prof)
     else:
@@ -137,7 +137,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap(tab(['Regola', 'Minuto', 'Titolo', 'Enunciato (dalla lezione)', 'Applicata a'], [list(r) for r in LD.tabella_regole()]))
     # ---------------- 7. limiti
     ap("## 7. Limiti e note metodologiche\n")
-    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole del docente**: D01–D26 vengono dalla lezione del 20/12/2026 sul tema di Adolf; sono scritte in forma generale ma sono nate su quel caso. Il docente avverte che «ogni tema è un caso a sé»: il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione del docente» sono sue inferenze psicologiche; il motore le propone solo se le condizioni del tema coincidono.\n")
+    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole del docente**: D01–D25 vengono dalla lezione del 20/12/2026 sul tema di Adolf; sono scritte in forma generale ma sono nate su quel caso. Il docente avverte che «ogni tema è un caso a sé»: il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione del docente» sono sue inferenze psicologiche; il motore le propone solo se le condizioni del tema coincidono.\n")
     if d9m: ap("- **Navāṃśa come carta principale**: segno e case sono quelli del Navāṃśa; nakṣatra, pāda e daśā restano quelli del Rāśi.\n")
     # ---------------- 8. sintesi
     ap("## 8. Sintesi finale\n")

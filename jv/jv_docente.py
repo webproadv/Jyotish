@@ -1,6 +1,6 @@
 """Ragionamento del docente (lezione del 20/12/2026, dal minuto 23:14: lettura del tema di Adolf e del suo Navāṃśa).
 
-Le regole D01–D26 sono tratte riga per riga dal discorso del docente e sono scritte in forma generale, così da valere per ogni tema.
+Le regole D01–D25 sono tratte riga per riga dal discorso del docente e sono scritte in forma generale, così da valere per ogni tema.
 Ogni regola ha: id, minuto della registrazione, titolo, enunciato. Il motore le applica solo se le condizioni ci sono nel tema
 e cita l'id accanto a ogni affermazione. Nessun punteggio: si mettono in relazione i fattori e si ricava un quadro.
 """
@@ -302,7 +302,7 @@ def s_sesta_urano(C, A):
 
 # ------------------------------------------------------------------ D9
 def essenza_d9(C1, C9, A1, A9, P):
-    """Lettura del Navāṃśa come essenza (D23–D26)."""
+    """Lettura del Navāṃśa come essenza (D23–D25)."""
     out = []
     ls = _siglord(SEGNI[C1.asc])
     vargo = P['Ascendente'].get('vargottama')
