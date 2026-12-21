@@ -34,7 +34,7 @@ REGOLE = {
  'D23': ('57:29', 'Ascendente vargottama', 'Se l\'ascendente è lo stesso nel Rāśi e nel Navāṃśa la natura profonda è fortemente quella del suo signore.'),
  'D24': ('58:31', 'Il Navāṃśa è l\'essenza', 'Il Navāṃśa non è la kuṇḍalī: si legge in modo spirituale, come essenza nativa. Si cerca il signore dell\'ascendente nel Navāṃśa e si risale ai signori dei segni in cui stanno i pianeti (Mercurio in Ariete → Marte in Bilancia → Venere). I pianeti determinanti nel Rāśi (qui Marte e Plutone) vanno confrontati con quelli del Navāṃśa: un malefico in esilio o con Ketu è depotenziato.'),
  'D25': ('59:35', 'Nativo della luce / degli abissi', 'Se nel Navāṃśa l\'essenza è luminosa (signori benefici in domicilio) e nel Rāśi il quadro è abissale, la persona è nativa della luce che si è persa negli abissi: lo svadharma potrebbe essere quello di un ponte, ma non ha gli anticorpi per reggere l\'impatto.'),
- 'D26': ('59:35', 'Nel Navāṃśa niente retrogradi', 'Nel Navāṃśa la retrogradazione non conta: la carta si legge in modo spirituale.'),
+ 'D26': ('59:35', 'Nel Navāṃśa niente retrogradi', 'Nel Navāṃśa la retrogradazione non conta nell\'interpretazione: la carta si legge in modo spirituale. Il segno ℞ resta negli schemi solo come dato.'),
 }
 
 DUSTHANA = {6, 8, 12}
@@ -351,7 +351,7 @@ def essenza_d9(C1, C9, A1, A9, P):
         out.append(f"**Lettura dell'essenza.** Nel Navāṃśa i malefici {_lista(mal_forti9)} sono in dignità: l'essenza non è luminosa ma già affine agli abissi, in continuità con il Rāśi (**nativo degli abissi**: regge meglio l'impatto delle forze abissali)." + T('D25', 'essenza abissale'))
     else:
         out.append("**Lettura dell'essenza.** Il Navāṃśa non indica con chiarezza un'essenza solo luminosa o solo abissale: si legge come natura mista, da pesare con il Rāśi." + T('D25', 'essenza mista'))
-    out.append("Nel Navāṃśa la **retrogradazione non conta** e la carta va letta in modo spirituale, non come la kuṇḍalī." + T('D26'))
+    out.append("Nel Navāṃśa la **retrogradazione non conta nell'interpretazione** (resta il segno ℞ nello schema) e la carta va letta in modo spirituale, non come la kuṇḍalī." + T('D26'))
     return out
 
 # ------------------------------------------------------------------ profilo
@@ -389,7 +389,7 @@ def casa_breve(C, n, d9=False):
     nat = SEGNI[n - 1]
     s = f"- **{_o(n)}** · {sg} · *{TEMA_BREVE[n]}*"
     if occ:
-        s += ": " + ', '.join(f"{p}" + (' (R)' if (_retro(C, p) and not d9) else '') for p in occ)
+        s += ": " + ', '.join(f"{p}" + (' (R)' if _retro(C, p) else '') for p in occ)
     else: s += ": vuota"
     gov = []
     for L in lords:

@@ -212,7 +212,7 @@ def dati_grafico(C, titolo):
     case = []
     for n in range(1, 13):
         sg = (C.asc + n - 1) % 12
-        pl = [dict(sigla=SIGLE[p], nome=p, simbolo=SIMBOLI[p], gradi=int(C.pl[p]['lon'] % 30), gms=_gms(C.pl[p]['lon'] % 30), r=(C.pl[p]['stato'] == 'R' and 'D9' not in titolo))
+        pl = [dict(sigla=SIGLE[p], nome=p, simbolo=SIMBOLI[p], gradi=int(C.pl[p]['lon'] % 30), gms=_gms(C.pl[p]['lon'] % 30), r=(C.pl[p]['stato'] == 'R'))
               for p in C.occupanti(n)]
         case.append(dict(n=n, segno=sg + 1, segno_nome=SEGNI[sg], pianeti=pl))
     return dict(titolo=titolo, ascendente=SEGNI[C.asc], asc_gms=_gms(C.asc_lon % 30), case=case)
