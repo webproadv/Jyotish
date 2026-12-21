@@ -1,8 +1,11 @@
 # Regole del docente (lezione del 20/12/2026, dal minuto 23:14)
 
-Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura del Rāśi e del Navāṃśa di Adolf; regole D) e lezioni 42–47 (esempio Rashi Chakra 2 di Pistoia e Keanu Reeves; regole E e K, con fonte «L42–L47»). Le regole sono scritte in forma generale e implementate in `jv/jv_docente.py`.
+Le regole sono scritte in forma generale e il motore le applica solo se le condizioni ci sono nel tema; nel rapporto ogni affermazione cita l'id (es. *(E02, L42–L44)*). Nessun punteggio.
 
-| ID | Fonte | Titolo | Enunciato |
+## 1. Lezione del 20/12/2026 · tema di Adolf (regole D, 25)
+Dal minuto 23:14: lettura del Rāśi e del Navāṃśa di Adolf.
+
+| ID | Minuto | Titolo | Enunciato |
 |---|---|---|---|
 | D01 | 23:14 | Colpo d'occhio | Si guarda prima dove si concentrano i fattori principali: signore dell'ascendente, Sole e Luna (secondo luminare). Se convergono nella stessa casa, o in una casa difficile, la persona è «immersa» nel tema di quella casa e lo legge attraverso quella lente. |
 | D02 | 23:14 | Ketu si collega alla casa di Marte | Ketu è l'aspetto oscuro di Marte: una Luna o un pianeta vicini a Ketu si collegano alle case di Marte (e alla dodicesima). |
@@ -29,6 +32,12 @@ Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura d
 | D23 | 57:29 | Ascendente vargottama | Se l'ascendente è lo stesso nel Rāśi e nel Navāṃśa la natura profonda è fortemente quella del suo signore. |
 | D24 | 58:31 | Il Navāṃśa è l'essenza | Il Navāṃśa non è la kuṇḍalī: si legge in modo spirituale, come essenza nativa. Si cerca il signore dell'ascendente nel Navāṃśa e si risale ai signori dei segni in cui stanno i pianeti (Mercurio in Ariete → Marte in Bilancia → Venere). I pianeti determinanti nel Rāśi (qui Marte e Plutone) vanno confrontati con quelli del Navāṃśa: un malefico in esilio o con Ketu è depotenziato. |
 | D25 | 59:35 | Nativo della luce / degli abissi | Se nel Navāṃśa l'essenza è luminosa (signori benefici in domicilio) e nel Rāśi il quadro è abissale, la persona è nativa della luce che si è persa negli abissi: lo svadharma potrebbe essere quello di un ponte, ma non ha gli anticorpi per reggere l'impatto. |
+
+## 2. Esempio Rashi Chakra 2 · Pistoia, 14/02/2026 18:46 (regole E, 16)
+Lezioni 42–46. Vale anche per i temi in cui compaiono le stesse condizioni.
+
+| ID | Fonte | Titolo | Enunciato |
+|---|---|---|---|
 | E01 | L42 | Ordine dei fattori; apparire ed essere | Nel Rāśi il fattore principale è l'ascendente (come ci si percepisce davvero), il secondo la Luna (Chandra Lagna), il terzo il Sole, che è il biglietto da visita: come gli altri ci percepiscono. Si parte sempre dalla prima casa. Se il Sole sta in un segno diverso dall'ascendente, fuori si appare in un modo e dentro si è in un altro: c'è discontinuità tra apparire ed essere. |
 | E02 | L42–L44 | Ketu sull'ascendente | Più Ketu è vicino all'ascendente più pesa (congiunzione piena 0–3°; nella vedica anche fino a 6°). Se il signore dell'ascendente è il Sole, Ketu lo eclissa. Dà un temperamento che fatica a far emergere la propria natura, reazioni di rabbia dirompenti e imprevedibili e, nel periodo di Ketu, maggiore esposizione a eventi improvvisi e incidenti. |
 | E03 | L42–L44 | Ātma-kāraka: solo se è forte | Il pianeta più alto in grado (Ātma-kāraka) indica l'anima solo se è forte di per sé; se affoga nel segno di un malefico più forte la regola da banco è smentita. I nodi non sono mai Ātma-kāraka: si prende il successivo. L'ascendente del Navāṃśa pesa più dell'Ātma-kāraka. |
@@ -45,6 +54,12 @@ Fonte: registrazione 261220_2055, parte del docente (dal minuto 23:14: lettura d
 | E14 | L42–L47 | Il retrogrado | Un pianeta retrogrado non funziona: un benefico diventa in parte malefico, un malefico più malefico. Non è soffocato ma anomalo: alterna picchi e cadute in modo discontinuo. Il suo effetto va cercato nel karma passato. Se è retrogrado dalla nascita porta la forza retrograda in ogni suo daśā. RC (appena tornato diretto) è un karma in esaurimento: porta con sé il movimento precedente e alterna apertura e chiusura. Sole, Luna e nodi non sono mai retrogradi. |
 | E15 | L45 | Plutone in una casa | Plutone in una casa ne evidenzia il lato nascosto e insidioso, ciò che in quella casa non si manifesta in modo evidente: mette in luce l'ombra e la oscura. |
 | E16 | L42 | Il padre dal Sole nel segno e nella casa | Il segno del Sole dice il tipo di padre: in Capricorno è rigido, disciplinato, autoritario, distaccato sul piano emotivo. La casa lo precisa: in 6ª (il normato, la quotidianità) è un padre abitudinario che difende la versione ufficiale delle cose e pretende che il figlio si omologhi a una vita normale (lavoro in ufficio o in azienda, anche da subordinato); non tollera né comprende chi è fuori dalle righe, e questo crea conflitto con un figlio diverso. |
+
+## 3. Keanu Reeves · 2/9/1964 05:41 Beirut (regole K, 13)
+Lezione 47.
+
+| ID | Fonte | Titolo | Enunciato |
+|---|---|---|---|
 | K01 | L47 | Giove in nona casa | Giove in 9ª (specie in segno di Marte o del Sole, o se è Ātma-kāraka) dà un forte senso di giustizia, interesse per filosofia e metafisica e un lascito spirituale dal padre: la 9ª è anche la casa del padre. |
 | K02 | L47 | I genitori dai segni di 4ª e 9ª | La madre si legge dalla 4ª e dalla Luna, il padre dalla 9ª e dal Sole. Se la 4ª e la 9ª hanno lo stesso signore (Marte per Scorpione e Ariete) quel pianeta porta con sé entrambi i genitori e dove sta mostra come la famiglia entra nella vita. Un malefico in 1ª che governa il segno della 4ª (Plutone in 1ª con la 4ª in Scorpione) vincola il rapporto con la madre: poco istinto materno, perché Plutone contrae e inabissa. |
 | K03 | L47 | Luna con Rahu | Luna con Rahu (eclisse lunare) oscura empatia ed emotività: tendenza depressiva, illusione, distacco freddo verso chi sta intorno, madre centrale e legame morboso, perdita di obiettività su di lei. Nei periodi di Rahu il rischio depressivo è più forte. |
