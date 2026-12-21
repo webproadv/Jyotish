@@ -389,7 +389,7 @@ def carta_da_calcolo(calc, d9=False):
     for p in pt:
         if p == 'Ascendente': continue
         d = pt[p]; sub = (d['lon'] % 30) % (30/9) * 9
-        pl[p] = dict(lon=d['d9']*30 + sub, stato=d['stato'])
+        pl[p] = dict(lon=d['d9']*30 + sub, stato='')   # nel Navāṃśa la retrogradazione non conta (D26)
     a = pt['Ascendente']; sub = (a['lon'] % 30) % (30/9) * 9
     return Carta(a['d9']*30 + sub, pl, 'Navāṃśa (D9)')
 
