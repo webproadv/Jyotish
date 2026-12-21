@@ -241,7 +241,7 @@ def lettura_relazioni(C, A):
     # catene di governo del partner
     # nodi karmici
     M.append("### Dove convergono le tendenze (nodi karmici)\n")
-    M.append("Si parte da molte tendenze, anche contrastanti: seguendo i passaggi giusti diventano due o tre nodi karmici da cui si dipana il resto." + T('K13') + "\n")
+    M.append("Parto da molte tendenze, anche contrastanti: seguendo i passaggi giusti diventano due o tre nodi karmici da cui si dipana il resto." + T('K13') + "\n")
     for x in A['nodi_karmici'][:4]:
         M.append(f"- **{x['pianeta']}** — " + '; '.join(x['motivi'][:5]) + ".")
     ecl = A['eclissi']

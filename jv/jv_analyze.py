@@ -68,7 +68,7 @@ class Carta:
                 o = round(dist(self.pl[a]['lon'], self.pl[b]['lon']),2)
                 inten = 'vicinissimi: effetto molto potente' if o <= 3 else 'vicini (≤6°): effetto forte' if o <= 6 else 'stesso segno ma orbe largo: effetto presente ma meno intenso (L42: più vicini sono, più è potente)'
                 out.append(dict(tipo=t, luminare=a, nodo=b, orbe=o, intensita=inten,
-                                nota=('definita dal docente (L47/L42)' if t in ('lunare','solare') else 'estensione: nel corso sono citate solo Luna+Rahu e Sole+Ketu')))
+                                nota=('definita nelle lezioni (L47/L42)' if t in ('lunare','solare') else 'estensione: nel corso sono citate solo Luna+Rahu e Sole+Ketu')))
         lagna_signori = [x for x in R.DOMICILIO[SEGNI[self.asc]] if x in ('Sole','Luna')]
         for nodo in ('Ketu','Rahu'):
             if nodo in self.pl and self.pl[nodo]['segno'] == self.asc and lagna_signori:
@@ -77,7 +77,7 @@ class Carta:
                     o = round(dist(self.pl[nodo]['lon'], self.asc_lon), 2)
                     out.append(dict(tipo='indiretta', luminare=lum, nodo=nodo, orbe=o,
                                     intensita='vicinissimo all\'ascendente: effetto molto potente' if o <= 3 else 'nello stesso segno dell\'ascendente',
-                                    nota=f'{nodo} è sull\'ascendente e il segno dell\'ascendente è governato da {lum}: il docente lo legge come oscuramento del signore dell\'ascendente («eclissi», L42)'))
+                                    nota=f'{nodo} è sull\'ascendente e il segno dell\'ascendente è governato da {lum}: lo leggo come oscuramento del signore dell\'ascendente («eclissi», L42)'))
         return out
     NODO_LUM = {'Rahu': 'Luna', 'Ketu': 'Sole'}
     def oscuramenti(self):
@@ -210,7 +210,7 @@ class Carta:
         return dict(percorso=path, finale=cur, ciclo=None)
 
     def catene_governo(self, p, max_depth=4, max_paths=8):
-        """Catena dei signori secondo il docente (L46–L47): pianeta → case che governa → chi vi sta (o, se vuota, i signori del segno naturale) → …
+        """Catena dei signori secondo le lezioni (L46–L47): pianeta → case che governa → chi vi sta (o, se vuota, i signori del segno naturale) → …
         Termina quando arriva in 1ª casa, quando ripete un pianeta o a profondità massima."""
         paths = []
         def rec(cur, path, seen, depth):
