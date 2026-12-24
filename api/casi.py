@@ -18,9 +18,10 @@ UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 def _rest(metodo, tabella, corpo=None, query=''):
     url = os.environ['SUPABASE_URL'].rstrip('/') + '/rest/v1/' + tabella + query
     chiave = os.environ['SUPABASE_SERVICE_KEY']
-    req = urllib.request.Request(url, method=metodo, data=json.dumps(corpo).encode() if corpo is not None else None,
-                                 headers={'apikey': chiave, 'Authorization': 'Bearer ' + chiave,
-                                          'Content-Type': 'application/json', 'Prefer': 'return=representation'})
+    h = {'apikey': chiave, 'Content-Type': 'application/json', 'Prefer': 'return=representation'}
+    if not chiave.startswith('sb_'):          # le nuove chiavi sb_secret_... non sono JWT: vanno solo in apikey
+        h['Authorization'] = 'Bearer ' + chiave
+    req = urllib.request.Request(url, method=metodo, data=json.dumps(corpo).encode() if corpo is not None else None, headers=h)
     with urllib.request.urlopen(req, timeout=15) as r:
         t = r.read()
         return json.loads(t) if t else []
@@ -94,7 +95,12 @@ class handler(BaseHTTPRequestHandler):
         except ValueError as e:
             self._send(400, {'ok': False, 'errore': str(e)})
         except urllib.error.HTTPError as e:
-            self._send(502, {'ok': False, 'errore': 'Il database ha risposto con errore %s.' % e.code})
+            try:
+                b = json.loads(e.read() or b'{}')
+                dettaglio = ' (%s: %s)' % (b.get('code', ''), str(b.get('message', ''))[:160])
+            except Exception:
+                dettaglio = ''
+            self._send(502, {'ok': False, 'errore': 'Il database ha risposto con errore %s%s.' % (e.code, dettaglio)})
         except Exception:
             self._send(502, {'ok': False, 'errore': 'Database non raggiungibile.'})
 
