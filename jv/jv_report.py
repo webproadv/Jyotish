@@ -7,6 +7,7 @@ import jv_lettura as LT
 import jv_docente as LD
 import jv_analisi_docente as AD
 import jv_profilo as PF
+import jv_dati as DT
 from jv_analyze import ORDINE, CLASSICI, carta_da_calcolo, vimshottari, ordinale
 
 def cs(n): return f'{n}ª casa'
@@ -108,6 +109,13 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap("### Sintesi d'insieme\n"); [ap(x + '\n') for x in PF.sintesi(C1, A1, PP, C9, A9)]
     ap("### Identità e carattere\n"); [ap(x + '\n') for x in PF.identita(C1, A1, PP)]
     ap("### Mente ed emozioni\n"); [ap(x + '\n') for x in PF.mente(C1, A1, PP)]
+    ap("### Polarizzazione solare o lunare (Horā, D2)\n")
+    try:
+        _ph, _H = DT.testo_hora(C1)
+        for x in _ph: ap(x + '\n')
+        ap(tab(['Punto', 'Posizione nel Rāśi', 'Horā'], [['Ascendente', f"{SEGNI[C1.asc]} {C1.asc_lon % 30:.1f}°", _H['asc']]] + [[a, b, c] for a, b, c in _H['righe']]))
+    except Exception as _e:  # la Horā non deve mai bloccare il rapporto
+        ap(f"Non sono riuscito a calcolare la Horā ({type(_e).__name__}).\n")
     ap("### Come ci arrivo: fattori principali, luminari, genitori, femminile\n")
     ap(_re.sub(r'^### ', '#### ', prof, flags=_re.M))
     agg = AD.profilo_aggiuntivo(C1, A1, PP)
@@ -122,7 +130,13 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap("### Come lo restituirei alla persona\n"); [ap(x + '\n') for x in PF.comunicare()]
     # ---------------- verifica delle regole
     rows_v, n_ok, n_ec, n_nv = PF.verifica(C1, A1, PP, C9, A9, list(LD.USATE))
-    ap("## 2. Verifica delle regole\n")
+    ap("## 2. Verifica dei dati e delle regole\n")
+    ap("### Controllo dei dati del tema\n")
+    ap("Prima di fidarmi di qualunque lettura ricontrollo i dati su cui poggia: case, occupanti, signori, case collegate, cosignificatori, dipendenze e congiunzioni, ricalcolati dalle longitudini.\n")
+    ap(tab(['Controllo', 'Esito', 'Dettaglio'], DT.controllo(C1, A1)))
+    ap("**Case collegate e cosignificatori**: per ogni casa indico i signori del segno in cui cade e del segno naturale (con la casa dove stanno), chi la occupa e chi la aspetta.\n")
+    ap(tab(['Casa', 'Signori e dove stanno', 'Occupanti', 'Aspetti ricevuti da'], DT.collegamenti(C1, A1)))
+    ap("### Verifica delle regole\n")
     ap(f"Dopo aver scritto il profilo ricontrollo ogni regola che ho usato, ricalcolando la condizione direttamente dai dati del tema (non dal testo). Risultato: **{n_ok} rispettate**, **{n_ec} con eccezione**, {n_nv} non verificabili in modo numerico. Dove c'è un'eccezione l'ho indicata sotto: il testo del profilo va letto tenendone conto.\n")
     ap(tab(['Regola', 'Titolo', 'Esito', 'Verifica'], rows_v))
     ec = [r for r in rows_v if r[2].startswith('⚠')]
@@ -169,7 +183,7 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     # ---------------- 7. limiti
     ap("## 11. Limiti e note metodologiche\n")
     ap("- **Come si comunica**: non si dice la prima percezione; delicatezza e niente proiezioni della propria esperienza; niente diagnosi mediche, sulla salute si resta vaghi; morte, allontanamento o distacco di un genitore hanno lo stesso aspetto nel tema (L45–L47)." + LD.T('K13') + "\n")
-    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: uso il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole**: D01–D25 vengono dalla lezione del 20/12/2026, E01–E16 dall'esempio di Pistoia (lezioni 42–46), K01–K13 da Keanu Reeves (lezione 47). Sono scritte in forma generale ma nate su casi singoli: ogni tema è un caso a sé, e il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione» sono mie inferenze psicologiche; le propongo solo se le condizioni del tema coincidono; la lettura intuitiva è dichiarata a parte.\n")
+    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: uso il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole**: D01–D25 vengono dalla lezione del 20/12/2026, E01–E16 dall'esempio di Pistoia (lezioni 42–46), K01–K13 da un altro caso di studio (lezione 47). Sono scritte in forma generale ma nate su casi singoli: ogni tema è un caso a sé, e il profilo è un'ipotesi ragionata, non una predizione.\n- **Horā e dati**: la Horā (D2) la calcolo con lo schema parāśarico (segni dispari: prima metà Sole, seconda Luna; segni pari: il contrario) e la leggo come indicazione di polarizzazione; prima di scrivere il profilo ricontrollo case, signori, dipendenze e congiunzioni (sezione 2).\n- **Interpretazioni**: le frasi marcate «interpretazione» sono mie inferenze psicologiche; le propongo solo se le condizioni del tema coincidono; la lettura intuitiva è dichiarata a parte.\n")
     if d9m: ap("- **Navāṃśa come carta principale**: segno e case sono quelli del Navāṃśa; nakṣatra, pāda e daśā restano quelli del Rāśi.\n")
     # ---------------- 8. sintesi
     ap("## 12. Sintesi finale\n")
