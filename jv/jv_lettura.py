@@ -424,7 +424,7 @@ def lettura_pianeta(C, p, calc0=None, d9m=False):
     for path in C.catene_governo(p)[:3]:
         steps = [s for s in path if s.get('verso')]
         if steps and any('in 1ª casa' in (s.get('nota') or '') for s in path):
-            out.append("- **Catena di governo (metodo del docente)**: " + ' → '.join(f"{s['passo']} → {s['verso']} ({s['dove']})" for s in steps) + " → il cerchio si chiude in 1ª casa: l'esito ricade sull'identità."); break
+            out.append("- **Catena di governo**: " + ' → '.join(f"{s['passo']} → {s['verso']} ({s['dove']})" for s in steps) + " → il cerchio si chiude in 1ª casa: l'esito ricade sull'identità."); break
     out.append(f"- **Significatore naturale (corso)**: {R.KARAKA_PIANETA.get(p, '—')}.\n")
     out.append('**Descrizione**\n')
     out.append(descrizione_pianeta(C, p) + '\n')
@@ -433,7 +433,7 @@ def lettura_pianeta(C, p, calc0=None, d9m=False):
 # ------------------------------------------------------------------ relazioni fra case
 def sezione_relazioni(C):
     out = []
-    out.append("Il docente chiede di non guardare le case una per una: i pianeti collegano le case che governano e quelle in cui stanno. Qui sono raccolti i legami principali.\n")
+    out.append("Non guardo le case una per una: i pianeti collegano le case che governano e quelle in cui stanno. Qui sono raccolti i legami principali.\n")
     out.append("### Case unite da uno stesso signore\n")
     trov = False
     for p in ORDINE:
@@ -508,7 +508,7 @@ def sintesi(C, A, calc0, d9m, dasha):
         if p in ('Rahu', 'Ketu') or p not in C.pl: continue
         gov = C.case_governate(p)
         if len(gov) >= 2: chiavi.append(f"**{p}** unisce la {' e la '.join(ordinale(h) for h in gov)}: le aree «{'» e «'.join(breve(h) for h in gov)}» si influenzano a vicenda e dipendono da {p}, che sta in {ordinale(C.pl[p]['casa'])} casa ({frase_breve(C, p)}).")
-    for x in C.oscuramenti(): chiavi.append(f"**{x['testo']}**: per il docente Rahu oscura la Luna e Ketu il Sole; il luminare oscurato non può essere letto come un signore che sostiene.")
+    for x in C.oscuramenti(): chiavi.append(f"**{x['testo']}**: Rahu oscura la Luna e Ketu il Sole; il luminare oscurato non può essere letto come un signore che sostiene.")
     for e in A['eclissi']:
         if e['tipo'] == 'indiretta': chiavi.append(f"**{e['nodo']} sull'ascendente**, che è governato da {e['luminare']}: oscura il signore dell'ascendente (L42).")
     for p in C.occupanti(7):
@@ -528,5 +528,5 @@ def sintesi(C, A, calc0, d9m, dasha):
         ap(f"- **Mahādaśā di {pm}**: dà il quadro generale. {pm} sta in {ordinale(C.pl[pm]['casa'])} casa ({breve(C.pl[pm]['casa'])}) e governa {case_txt(gm) if gm else 'nessuna casa del tema'}: sono queste le aree che il periodo mette in primo piano. Condizione: {frase_condizione(C, pm)}.")
         ap(f"- **Antardaśā di {pa}**: porta i karma in corso. {pa} sta in {ordinale(C.pl[pa]['casa'])} casa e governa {case_txt(ga) if ga else 'nessuna casa del tema'}. Condizione: {frase_condizione(C, pa)}.")
         ap('')
-    ap("*Il docente avverte che ogni tema è un caso a sé e che la lettura va rifinita con il Navāṃśa, i periodi e il libero arbitrio (svatantrya). Nulla qui è ineluttabile.*\n")
+    ap("*Ricordo che ogni tema è un caso a sé e che la lettura va rifinita con il Navāṃśa, i periodi e il libero arbitrio (svatantrya). Nulla qui è ineluttabile.*\n")
     return '\n'.join(out)

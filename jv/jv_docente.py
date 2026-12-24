@@ -90,7 +90,7 @@ def _casa(C, p): return C.pl[p]['casa']
 
 def _tag(rid, out=None):
     if rid not in [u[0] for u in USATE]: USATE.append((rid, None))
-    return f" *({rid}, {REGOLE[rid][0]})*"
+    return f" *({rid})*"
 
 def _registra(rid, applicata):
     for i, u in enumerate(USATE):
@@ -102,8 +102,7 @@ def _registra(rid, applicata):
 
 def T(rid, applicata=''):
     _registra(rid, applicata)
-    m = REGOLE[rid][0]
-    return f" *({rid}, min {m})*" if m[:2].isdigit() else f" *({rid}, {m})*"
+    return f" *({rid})*"
 
 # ------------------------------------------------------------------ elementi comuni
 def signori_asc(C):
@@ -161,7 +160,7 @@ def s_colpo(C, A):
     h, ps, extra = casa_dominante(C)
     ls = _siglord(SEGNI[C.asc])
     pos = [f"il signore dell'ascendente ({_phrase_pos(C, ls)})", f"il Sole ({_phrase_pos(C, 'Sole')})", f"la Luna ({_phrase_pos(C, 'Luna')})"]
-    out.append("**Prima cosa che salta all'occhio.** Si guardano i fattori principali: " + _lista(pos) + "." + T('D01', 'signore ascendente, Sole, Luna'))
+    out.append("**Prima cosa che mi salta all'occhio.** Guardo i fattori principali: " + _lista(pos) + "." + T('D01', 'signore ascendente, Sole, Luna'))
     for L in signori_asc(C):
         if L != ls: out.append(f"Cosignificatore dell'ascendente: {_phrase_pos(C, L)}.")
     if h:
@@ -276,7 +275,7 @@ def s_femminile(C, A, madre_difficile):
     if madre_difficile: t += " Poiché il primo rapporto con la figura femminile (la madre) è stato segnato, il contatto con gli aspetti femminili ne è condizionato karmicamente: si porta dietro vāsanā forti, e può diventare manipolazione e sessualità distruttiva o autodistruttiva (soprattutto se l'ottava è forte)."
     out.append(t)
     if madre_difficile and casa_dominante(C)[0] == 8 and cond:
-        out.append("Così la persona, avendo contatto con gli abissi e individualità che si muove negli abissi, percepisce movimenti che gli altri non vedono e **anticipa**: prima che sia il femminile a innescare un distacco o un'aggressività, crea lei la situazione, per non subirla di nuovo. Da controllato vuole diventare controllore: è un nodo karmico che, se non viene spezzato, si reitera (interpretazione del docente)." + T('D14', 'madre difficile + femminile + 8ª'))
+        out.append("Così la persona, avendo contatto con gli abissi e individualità che si muove negli abissi, percepisce movimenti che gli altri non vedono e **anticipa**: prima che sia il femminile a innescare un distacco o un'aggressività, crea lei la situazione, per non subirla di nuovo. Da controllato vuole diventare controllore: è un nodo karmico che, se non viene spezzato, si reitera (mia interpretazione)." + T('D14', 'madre difficile + femminile + 8ª'))
     return out
 
 def s_esilio_malefici(C, A):
@@ -288,7 +287,7 @@ def s_esilio_malefici(C, A):
         t = f"**{p} in esilio** in {sn} ({_o(h)}): non si depotenzia, ma depotenzia la casa in cui si trova ({TEMA_BREVE[h]}) e ciò che rappresenta." + T('D15', f'{p} in esilio')
         if lord in C.pl and lord != p:
             gl = _case_gov_ok(C, lord)
-            t += f" Si collega al signore del segno, {lord} ({_phrase_pos(C, lord)}), e ne mina i significati" + (f" sia nella {_o(h)}, sia nelle case che {lord} governa ({_lista(_o(x) for x in gl)})" if gl else '') + "."
+            t += f" Lo collego al signore del segno, {lord} ({_phrase_pos(C, lord)}), e ne mina i significati" + (f" sia nella {_o(h)}, sia nelle case che {lord} governa ({_lista(_o(x) for x in gl)})" if gl else '') + "."
         if p == 'Plutone' and h == 9:
             t += " Nella nona casa (svadharma) il senso del dharma viene oscurato da Plutone: manca una corretta **discriminazione tra dharma e adharma**; se si invertisse, la persona metterebbe gli abissi al servizio della luce, ma richiederebbe uno sforzo notevole." + T('D16', 'Plutone in 9ª')
         out.append(t)

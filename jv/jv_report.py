@@ -6,6 +6,7 @@ import jv_rules as R
 import jv_lettura as LT
 import jv_docente as LD
 import jv_analisi_docente as AD
+import jv_profilo as PF
 from jv_analyze import ORDINE, CLASSICI, carta_da_calcolo, vimshottari, ordinale
 
 def cs(n): return f'{n}ª casa'
@@ -73,11 +74,9 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     ap(f"Data **{I['data']}**, ora locale **{I['ora']}**, coordinate **{I['lat']:.4f}° N, {I['lon']:.4f}° E**. Fuso: {I['tz']}. Tempo universale: {I['utc']}.\n")
     ap(f"Ayanāṃśa: **{I['ayanamsha']}** ({I['ayanamsha_gradi']:.4f}°). Nodo lunare: **{I['nodo']}**. Effemeridi: Swiss Ephemeris (modulo Moshier). Case a segno intero. Posizioni calcolate, non lette da un grafico.\n")
     if nota_extra: ap(nota_extra + '\n')
-    # ---------------- 0. come leggere
-    ap("## 0. Come leggere questo rapporto\n")
-    ap("Il rapporto ragiona come il docente (lezione del 20/12/2026, dal minuto 23:14): parte dal colpo d'occhio sui fattori principali, mette in relazione i fattori tra loro e ne ricava un quadro. **Non assegna punteggi.** Le regole del corso (lezioni 11–47) hanno la priorità; il BPHS è secondario. Le regole del docente applicate sono elencate nella sezione 6 con il minuto della lezione.\n")
-    ap("## 1. Posizioni (" + ("Navāṃśa, con il Rāśi di riferimento" if d9m else "Rāśi-chakra e Navāṃśa") + ")\n")
-    if d9m: ap("Questa lettura tratta il **Navāṃśa (D9) come carta principale**: segni, gradi e case sono quelli del D9 (ogni segno è diviso in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto). Le regole di forza e di casa sono le stesse del Rāśi. Nakṣatra, pāda e daśā restano quelli del Rāśi, perché si calcolano sulla longitudine della Luna nel Rāśi. Il docente usa il Navāṃśa come lettura complementare: il suo ascendente («ascendente spirituale») orienta l'Ātman (L42), quindi va letto insieme al Rāśi e non al suo posto.\n")
+    MAIN = M; M = []; ap = M.append   # le posizioni vanno dopo il profilo e la verifica
+    ap("## 4. Posizioni (" + ("Navāṃśa, con il Rāśi di riferimento" if d9m else "Rāśi-chakra e Navāṃśa") + ")\n")
+    if d9m: ap("Questa lettura tratta il **Navāṃśa (D9) come carta principale**: segni, gradi e case sono quelli del D9 (ogni segno è diviso in 9 parti di 3°20′; segni mobili partono dal segno stesso, fissi dal nono, doppi dal quinto). Le regole di forza e di casa sono le stesse del Rāśi. Nakṣatra, pāda e daśā restano quelli del Rāśi, perché si calcolano sulla longitudine della Luna nel Rāśi. Uso il Navāṃśa come lettura complementare: il suo ascendente («ascendente spirituale») orienta l'Ātman (L42), quindi va letto insieme al Rāśi e non al suo posto.\n")
     rows = []
     for p in ['Ascendente'] + ORDINE:
         d = P[p]; dg = R.dignita(p, d['segno_nome'])[0] if p != 'Ascendente' else ''
@@ -95,35 +94,57 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
         if P[p]['gradi'] < 0.5 or P[p]['gradi'] > 29.5: avvisi.append(f"{p} è a {P[p]['gradi_dms']} {P[p]['segno_nome']}: cuspide di segno.")
     if avvisi:
         ap("**Attenzioni sulla precisione**\n"); [ap(f'- {x}') for x in avvisi]; ap('')
-    # ---------------- 2. profilo (ragionamento del docente)
+    POS = M; M = MAIN; ap = M.append
+    # ---------------- profilo dettagliato (prima persona) subito sotto lo schema
     C1 = C if not d9m else carta_da_calcolo(calc0); A1 = A if not d9m else C1.analisi()
     C9 = C9 if not d9m else C; A9 = A9 if not d9m else A
     PP = calc0['punti']
     LD.USATE.clear()
-    if not d9m:
-        ap("## 2. Il profilo: come ragiona il docente\n")
-        ap("Si parte dal colpo d'occhio sui fattori principali, poi si mettono in relazione nodi, luminari, genitori, femminile e carattere, e solo alla fine si trae il quadro. Ogni affermazione porta tra parentesi la regola del docente (D, E, K) e dove l'ha detta (minuto o lezione).\n")
-        prof, pts = LD.profilo(C1, A1, C9, A9, PP)
-        ap(prof)
-        agg = AD.profilo_aggiuntivo(C1, A1, PP)
-        if agg:
-            ap("### 6. Altre relazioni che il docente osserva\n")
-            for x in agg: ap(x + '\n')
-    else:
-        pts = []
-        ap("## 2. L'essenza: lettura del Navāṃśa\n")
-        ap("Per il docente il Navāṃśa non è la kuṇḍalī: mostra l'essenza nativa e si legge in modo spirituale. Il Rāśi di riferimento è nella sezione 5.\n")
+    prof, pts = LD.profilo(C1, A1, C9, A9, PP)
+    import re as _re
+    prof = _re.sub(r'^### \d+\. ', '### ', prof, flags=_re.M)
+    ap("## 1. Il profilo dettagliato\n")
+    ap("Lo scrivo io, in tre strati. Il primo è ciò che le regole fissano: ogni affermazione porta tra parentesi l'id della regola (D, E, K; la tabella è nella sezione 10). Il secondo è ciò che ne deduco incrociando i fattori. Il terzo è una lettura intuitiva, che dichiaro come tale. **Non assegno punteggi**: descrivo che cosa c'è, chi governa che cosa e dove portano le catene.\n")
+    ap("### Sintesi d'insieme\n"); [ap(x + '\n') for x in PF.sintesi(C1, A1, PP, C9, A9)]
+    ap("### Identità e carattere\n"); [ap(x + '\n') for x in PF.identita(C1, A1, PP)]
+    ap("### Mente ed emozioni\n"); [ap(x + '\n') for x in PF.mente(C1, A1, PP)]
+    ap("### Come ci arrivo: fattori principali, luminari, genitori, femminile\n")
+    ap(_re.sub(r'^### ', '#### ', prof, flags=_re.M))
+    agg = AD.profilo_aggiuntivo(C1, A1, PP)
+    if agg:
+        ap("#### Altre relazioni che osservo\n")
+        for x in agg: ap(x + '\n')
+    ap("### Relazioni e affetti\n"); [ap(x + '\n') for x in PF.relazioni(C1, A1, PP)]
+    ap("### Lavoro, società e scopo\n"); [ap(x + '\n') for x in PF.lavoro(C1, A1, PP)]
+    ap("### Inconscio, trasformazione e liberazione\n"); [ap(x + '\n') for x in PF.profondo(C1, A1, PP)]
+    ap("### Periodi di vita\n"); [ap(x + '\n') for x in PF.periodi(C1, A1, PP, dasha)]
+    ap("### La mia lettura intuitiva\n"); [ap(x + '\n') for x in PF.intuizione(C1, A1, PP)]
+    ap("### Come lo restituirei alla persona\n"); [ap(x + '\n') for x in PF.comunicare()]
+    # ---------------- verifica delle regole
+    rows_v, n_ok, n_ec, n_nv = PF.verifica(C1, A1, PP, C9, A9, list(LD.USATE))
+    ap("## 2. Verifica delle regole\n")
+    ap(f"Dopo aver scritto il profilo ricontrollo ogni regola che ho usato, ricalcolando la condizione direttamente dai dati del tema (non dal testo). Risultato: **{n_ok} rispettate**, **{n_ec} con eccezione**, {n_nv} non verificabili in modo numerico. Dove c'è un'eccezione l'ho indicata sotto: il testo del profilo va letto tenendone conto.\n")
+    ap(tab(['Regola', 'Titolo', 'Esito', 'Verifica'], rows_v))
+    ec = [r for r in rows_v if r[2].startswith('⚠')]
+    if ec:
+        ap("**Eccezioni da tenere presenti**\n"); [ap(f"- **{r[0]}** ({r[1]}): {r[3]}.") for r in ec]; ap('')
+    pts = pts
+    ap("## 3. Come leggere questo rapporto\n")
+    ap("Parto dal colpo d'occhio sui fattori principali, li metto in relazione tra loro e ne ricavo un quadro. **Non assegno punteggi.** Le regole del corso (lezioni 11–47) hanno la priorità; il BPHS è secondario. La tabella delle regole usate è nella sezione 10.\n")
+    M.extend(POS)
+    if d9m:
+        ap("## Nota sul Navāṃśa\n"); ap("Il Navāṃśa non è la kuṇḍalī: mostra l'essenza nativa e si legge in modo spirituale. Il Rāśi di riferimento è più sotto.\n")
     # ---------------- 3. case in sintesi
-    ap("## 3. Le dodici case\n")
-    ap("Per ogni casa: significato, chi la abita e cosa fa, signori e dove stanno, da chi dipendono, casa complementare e aspetti. Si legge come il docente: il segno della casa, il suo signore e il cosignificatore (segno naturale), e poi dove portano.\n")
+    ap("## 5. Le dodici case\n")
+    ap("Per ogni casa: significato, chi la abita e cosa fa, signori e dove stanno, da chi dipendono, casa complementare e aspetti. Leggo così: il segno della casa, il suo signore e il cosignificatore (segno naturale), e poi dove portano.\n")
     for x in AD.lettura_case(C, A, d9=d9m): ap(x)
-    ap("## 4. I pianeti uno per uno\n")
+    ap("## 6. I pianeti uno per uno\n")
     ap("Posizione, dignità, case governate, signore del segno in cui stanno, catena dei signori, vicinanze, oscuramenti e aspetti.\n")
     for x in AD.lettura_pianeti(C, A): ap(x)
-    ap("## 5. Relazioni e dipendenze\n")
+    ap("## 7. Relazioni e dipendenze\n")
     for x in AD.lettura_relazioni(C, A): ap(x)
     # ---------------- 4. dasha
-    ap("## 6. Daśā Vimśottarī\n")
+    ap("## 8. Daśā Vimśottarī\n")
     ap(f"Nakṣatra della Luna: **{dasha['nakshatra']}**, signore **{dasha['signore']}**; saldo alla nascita {dasha['saldo_anni']} anni. Convenzione: {dasha['convenzione']}. I periodi sono individuali e si calcolano sul Rāśi.\n")
     rows = [[m['pianeta'], m['anni'], m['inizio'].strftime('%d/%m/%Y'), m['fine'].strftime('%d/%m/%Y'), ('retrogrado alla nascita' if C1.pl[m['pianeta']]['stato'] == 'R' else ''), f"{ordinale(C1.pl[m['pianeta']]['casa'])} casa, {C1.segno_casa(C1.pl[m['pianeta']]['casa'])}"] for m in dasha['mahadasha']]
     ap(tab(['Mahādaśā', 'Anni', 'Inizio', 'Fine', 'Nota', 'Posizione natale'], rows))
@@ -133,29 +154,29 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     for x in AD.note_periodi(C1, dasha): ap(x + '\n')
     # ---------------- 5. D9
     if not d9m:
-        ap("## 7. Navāṃśa (D9): l'essenza\n")
+        ap("## 9. Navāṃśa (D9): l'essenza\n")
         ap(f"Il Navāṃśa (ascendente **{A9['lagna']}**) si legge come essenza nativa e in modo spirituale; non è la kuṇḍalī (D24). Il Rāśi dice come ci si manifesta, il Navāṃśa che cosa si è.\n")
         ap(tab(['Pianeta', 'Rāśi', 'Navāṃśa', 'Casa D9', 'Dignità in D9', 'Vargottama'], [[p, PP[p]['segno_nome'], A9['pianeti'][p]['segno'], cs(A9['pianeti'][p]['casa']), A9['pianeti'][p]['dignita'] if A9['pianeti'][p]['dignita'] not in ('neutro', 'nd') else '', 'sì' if PP[p]['vargottama'] else ''] for p in ORDINE]))
         ess = LD.essenza_d9(C1, C9, A1, A9, PP)
     else:
-        ap("## 7. Rāśi di riferimento\n")
+        ap("## 9. Rāśi di riferimento\n")
         ap(tab(['Pianeta', 'Segno Rāśi', 'Casa Rāśi', 'Segno Navāṃśa', 'Casa Navāṃśa', 'Vargottama'], [[p, PP[p]['segno_nome'], C1.pl[p]['casa'], SEGNI[C9.pl[p]['segno']], C9.pl[p]['casa'], 'sì' if PP[p]['vargottama'] else ''] for p in ORDINE]))
         ess = LD.essenza_d9(C1, C9, A1, A9, PP)
     for x in ess: ap(x + '\n')
     # ---------------- 6. regole
-    ap("## 8. Regole del docente applicate\n")
-    ap(tab(['Regola', 'Minuto', 'Titolo', 'Enunciato (dalla lezione)', 'Applicata a'], [list(r) for r in LD.tabella_regole()]))
+    ap("## 10. Regole applicate\n")
+    ap(tab(['Regola', 'Fonte', 'Titolo', 'Enunciato (dalle lezioni)', 'Applicata a'], [list(r) for r in LD.tabella_regole()]))
     # ---------------- 7. limiti
-    ap("## 9. Limiti e note metodologiche\n")
+    ap("## 11. Limiti e note metodologiche\n")
     ap("- **Come si comunica**: non si dice la prima percezione; delicatezza e niente proiezioni della propria esperienza; niente diagnosi mediche, sulla salute si resta vaghi; morte, allontanamento o distacco di un genitore hanno lo stesso aspetto nel tema (L45–L47)." + LD.T('K13') + "\n")
-    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: il docente usa il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole del docente**: D01–D25 vengono dalla lezione del 20/12/2026 sul tema di Adolf; sono scritte in forma generale ma sono nate su quel caso. Il docente avverte che «ogni tema è un caso a sé»: il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione del docente» sono sue inferenze psicologiche; il motore le propone solo se le condizioni del tema coincidono.\n")
+    ap("- **Ora e luogo**: ogni pochi minuti l'ascendente e il Navāṃśa possono cambiare; verificare l'ora (L19, L47).\n- **Ayanāṃśa**: uso il Centro Galattico 0° Sagittario e riconosce valido anche Lahiri (circa 3° di differenza).\n- **Regole**: D01–D25 vengono dalla lezione del 20/12/2026, E01–E16 dall'esempio di Pistoia (lezioni 42–46), K01–K13 da Keanu Reeves (lezione 47). Sono scritte in forma generale ma nate su casi singoli: ogni tema è un caso a sé, e il profilo è un'ipotesi ragionata, non una predizione.\n- **Interpretazioni**: le frasi marcate «interpretazione» sono mie inferenze psicologiche; le propongo solo se le condizioni del tema coincidono; la lettura intuitiva è dichiarata a parte.\n")
     if d9m: ap("- **Navāṃśa come carta principale**: segno e case sono quelli del Navāṃśa; nakṣatra, pāda e daśā restano quelli del Rāśi.\n")
     # ---------------- 8. sintesi
-    ap("## 10. Sintesi finale\n")
+    ap("## 12. Sintesi finale\n")
     for x in pts: ap(f"- {x}")
     for x in ess[-2:-1]: ap(f"- {x.replace('**', '')}")
     if cur: ap(f"- Periodo in corso: Mahādaśā di {cur['maha']['pianeta']}, Antardaśā di {cur['antar']['pianeta']}.")
-    ap("\n*Il docente avverte che ogni tema è un caso a sé; la lettura va rifinita con il libero arbitrio (svatantrya). Nulla qui è ineluttabile.*\n")
+    ap("\n*Ogni tema è un caso a sé: la lettura va rifinita con il libero arbitrio (svatantrya). Nulla qui è ineluttabile.*\n")
     return '\n'.join(M), A, A9, dasha
 
 
