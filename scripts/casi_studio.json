@@ -307,6 +307,53 @@
      "fonte": "Wikipedia, Paramahansa Yogananda"
     }
    ]
+  },
+  {
+   "nome": "Kurt Cobain",
+   "data": "1967-02-20",
+   "ora": "19:38",
+   "luogo": "Aberdeen (Washington)",
+   "lat": 46.975,
+   "lon": -123.816,
+   "tz": "America/Los_Angeles",
+   "affidabilita_ora": "certificata",
+   "rodden": "AA",
+   "fonte": "Copia di Astro-Databank su vedastro.org: 19:38, Aberdeen WA, Rodden AA 'verified birth record'; stessa ora su astro-seek.com",
+   "note": "Rating AA letto su una copia dei dati di Astro-Databank, non sul sito originale (bloccato).",
+   "eventi": [
+    {
+     "data": "1991-09-24",
+     "precisione": "giorno",
+     "categoria": "carriera_pubblica",
+     "descrizione": "Uscita dell'album che li rende noti al mondo",
+     "verificato": false,
+     "fonte": "cronache pubbliche, data da ricontrollare"
+    },
+    {
+     "data": "1992-02-24",
+     "precisione": "giorno",
+     "categoria": "relazione",
+     "descrizione": "Matrimonio",
+     "verificato": true,
+     "fonte": "Wikipedia, Kurt Cobain"
+    },
+    {
+     "data": "1992-08-18",
+     "precisione": "giorno",
+     "categoria": "famiglia",
+     "descrizione": "Nascita della figlia",
+     "verificato": true,
+     "fonte": "Wikipedia, Kurt Cobain"
+    },
+    {
+     "data": "1994-04-05",
+     "precisione": "giorno",
+     "categoria": "svolta",
+     "descrizione": "Morte (data indicata come circa)",
+     "verificato": true,
+     "fonte": "Wikipedia, Kurt Cobain"
+    }
+   ]
   }
  ],
  "esclusi": [
@@ -329,6 +376,14 @@
   {
    "nome": "Mohandas Gandhi",
    "motivo": "Le fonti astrologiche danno orari diversi (es. 7:08 su una, altro su altre) e nessuna è primaria: ora contestata, non la uso."
+  },
+  {
+   "nome": "Bill Gates",
+   "motivo": "Orari in conflitto tra le fonti (22:00 contro 21:15)."
+  },
+  {
+   "nome": "Muhammad Ali, Martin Luther King, Elisabetta II",
+   "motivo": "Ho trovato l'ora su una sola fonte astrologica, senza rating leggibile."
   }
  ]
 }
