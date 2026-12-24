@@ -1,0 +1,54 @@
+{
+ "_nota": "Base di casi di studio. 'affidabilita_ora': certificata = atto di nascita visto; dichiarata = fonte secondaria o rating A/B; approssimata = ora stimata. 'verificato' sugli eventi = data controllata su una fonte letta. Questi dati servono solo per allenare e verificare il motore: non vanno mai citati nei testi dell'app.",
+ "casi": [
+  {"nome":"Barack Obama","data":"1961-08-04","ora":"19:24","luogo":"Honolulu (Hawaii)","lat":21.3069,"lon":-157.8583,"tz":"Pacific/Honolulu",
+   "affidabilita_ora":"certificata","rodden":"AA","fonte":"Certificato di nascita dello Stato delle Hawaii (archivio della Casa Bianca): ore 7:24 PM, Kapiolani Maternity Hospital",
+   "note":"Ora da atto ufficiale.",
+   "eventi":[
+    {"data":"1982-11-24","precisione":"giorno","categoria":"lutto","descrizione":"Morte del padre","verificato":false,"fonte":"cronache pubbliche, data da ricontrollare"},
+    {"data":"1992-10-03","precisione":"giorno","categoria":"relazione","descrizione":"Matrimonio","verificato":true,"fonte":"Wikipedia, Barack Obama"},
+    {"data":"1995-01-01","precisione":"anno","categoria":"lutto","descrizione":"Morte della madre","verificato":true,"fonte":"Wikipedia, Barack Obama"},
+    {"data":"1998-01-01","precisione":"anno","categoria":"famiglia","descrizione":"Nascita della prima figlia","verificato":true,"fonte":"Wikipedia, Barack Obama"},
+    {"data":"2008-11-02","precisione":"giorno","categoria":"lutto","descrizione":"Morte della nonna materna","verificato":true,"fonte":"Wikipedia, Barack Obama"},
+    {"data":"2009-01-20","precisione":"giorno","categoria":"carriera_pubblica","descrizione":"Inizio del mandato presidenziale","verificato":true,"fonte":"Wikipedia, Barack Obama"}
+   ]},
+  {"nome":"Elvis Presley","data":"1935-01-08","ora":"04:35","luogo":"Tupelo (Mississippi)","lat":34.25,"lon":-88.7,"tz":"America/Chicago",
+   "affidabilita_ora":"certificata","rodden":"AA","fonte":"Astro-Databank: BC/BR in hand, Rodden Rating AA, ore 04:35, Tupelo 34n15 88w42",
+   "note":"Ora da atto di nascita secondo Astro-Databank.",
+   "eventi":[
+    {"data":"1955-11-21","precisione":"giorno","categoria":"carriera_pubblica","descrizione":"Contratto con la RCA (rilevato il contratto Sun)","verificato":true,"fonte":"Wikipedia, Elvis Presley"},
+    {"data":"1958-03-24","precisione":"giorno","categoria":"svolta","descrizione":"Arruolamento nell'esercito","verificato":true,"fonte":"Wikipedia, Elvis Presley"},
+    {"data":"1958-08-14","precisione":"giorno","categoria":"lutto","descrizione":"Morte della madre","verificato":false,"fonte":"cronache pubbliche, data da ricontrollare"},
+    {"data":"1967-05-01","precisione":"giorno","categoria":"relazione","descrizione":"Matrimonio","verificato":true,"fonte":"Wikipedia, Elvis Presley"},
+    {"data":"1968-02-01","precisione":"giorno","categoria":"famiglia","descrizione":"Nascita della figlia","verificato":true,"fonte":"Wikipedia, Elvis Presley"},
+    {"data":"1977-08-16","precisione":"giorno","categoria":"svolta","descrizione":"Morte","verificato":true,"fonte":"Wikipedia, Elvis Presley"}
+   ]},
+  {"nome":"Michael Jackson","data":"1958-08-29","ora":"19:33","luogo":"Gary (Indiana)","lat":41.5934,"lon":-87.3464,"tz":"America/Chicago",
+   "affidabilita_ora":"dichiarata","rodden":"A","fonte":"Astro-Databank: ore 19:33, Gary Indiana, fonte 'from memory', Rodden Rating A",
+   "note":"Ora riferita da memoria di un familiare, non da atto. Fuso di Gary da ricontrollare (ora legale).",
+   "eventi":[
+    {"data":"1982-01-01","precisione":"anno","categoria":"carriera_pubblica","descrizione":"Album di massimo successo","verificato":true,"fonte":"Wikipedia, Michael Jackson"},
+    {"data":"1993-01-01","precisione":"anno","categoria":"svolta","descrizione":"Prime accuse pubbliche e accordo extragiudiziale","verificato":true,"fonte":"Wikipedia, Michael Jackson"},
+    {"data":"1994-01-01","precisione":"anno","categoria":"relazione","descrizione":"Primo matrimonio","verificato":true,"fonte":"Wikipedia, Michael Jackson"},
+    {"data":"1997-02-13","precisione":"giorno","categoria":"famiglia","descrizione":"Nascita del primo figlio","verificato":true,"fonte":"Wikipedia, Michael Jackson"},
+    {"data":"2009-06-25","precisione":"giorno","categoria":"svolta","descrizione":"Morte","verificato":true,"fonte":"Wikipedia, Michael Jackson"}
+   ]},
+  {"nome":"Marilyn Monroe","data":"1926-06-01","ora":"09:30","luogo":"Los Angeles (California)","lat":34.0522,"lon":-118.2437,"tz":"America/Los_Angeles",
+   "affidabilita_ora":"dichiarata","rodden":"non verificato","fonte":"Pagina di esempio di astro.com: ore 09:30, Los Angeles; l'atto di nascita esiste ma non l'ho potuto leggere",
+   "note":"Rating non controllato: trattare come ora da confermare.",
+   "eventi":[
+    {"data":"1942-06-19","precisione":"giorno","categoria":"relazione","descrizione":"Primo matrimonio","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"},
+    {"data":"1946-08-01","precisione":"mese","categoria":"lavoro","descrizione":"Inizio del contratto cinematografico e scelta del nome d'arte","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"},
+    {"data":"1953-01-01","precisione":"anno","categoria":"carriera_pubblica","descrizione":"Primo grande successo da protagonista","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"},
+    {"data":"1954-01-14","precisione":"giorno","categoria":"relazione","descrizione":"Secondo matrimonio","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"},
+    {"data":"1956-06-29","precisione":"giorno","categoria":"relazione","descrizione":"Terzo matrimonio","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"},
+    {"data":"1962-08-04","precisione":"giorno","categoria":"svolta","descrizione":"Morte","verificato":true,"fonte":"Wikipedia, Marilyn Monroe"}
+   ]}
+ ],
+ "esclusi": [
+  {"nome":"Steve Jobs","motivo":"Astro-Databank riporta 19:15 ma segnala una finestra contraddittoria (tra le 6:40 e le 7:55 del mattino): ora contestata, non la uso."},
+  {"nome":"Diana, principessa del Galles","motivo":"Ho trovato l'ora 19:45 solo su un post social; nessuna fonte primaria letta."},
+  {"nome":"John F. Kennedy","motivo":"Ora 15:00 trovata solo su un sito astrologico secondario."},
+  {"nome":"Albert Einstein","motivo":"Non ho letto una fonte che riporti l'ora."}
+ ]
+}
