@@ -111,10 +111,10 @@
   <a class="back" href="index.html">← Torna alla home</a>
 </header>
 <main>
-  <section id="rubrica" aria-label="Persone">
-    <div id="r-blocca"><label>Persone di interesse (codice di accesso)<input id="r-codice" type="password" inputmode="numeric" autocomplete="off" placeholder="codice"></label><button class="sec" id="r-sblocca" type="button">Sblocca</button></div>
-    <div id="r-elenco" hidden><label>Persone di interesse<select id="r-sel"><option value="">— scegli una persona —</option></select></label><button class="sec" id="r-esci" type="button">Esci</button></div>
-    <p class="hint" id="r-msg">I dati delle persone non sono nel sito pubblico: si leggono solo con il codice.</p>
+  <section id="rubrica" aria-label="Casi di studio">
+    <div id="r-blocca"><label>Casi di studio (codice di accesso)<input id="r-codice" type="password" inputmode="numeric" autocomplete="off" placeholder="codice"></label><button class="sec" id="r-sblocca" type="button">Sblocca</button></div>
+    <div id="r-elenco" hidden><label>Casi di studio<select id="r-sel"><option value="">— scegli un caso —</option></select></label><button class="sec" id="r-esci" type="button">Esci</button></div>
+    <p class="hint" id="r-msg">I casi di studio stanno nel database e si leggono solo con il codice.</p>
   </section>
   <form id="f" autocomplete="off">
     <label>Nome (facoltativo)<input name="nome" maxlength="80"></label>
@@ -220,20 +220,18 @@ $('#fab-ind').onclick=()=>toc0.classList.toggle('aperto');
 $('#fab-su').onclick=()=>{toc0.classList.remove('aperto');window.scrollTo({top:0,behavior:'smooth'})};
 toc0.addEventListener('click',e=>{if(e.target.tagName==='A') toc0.classList.remove('aperto')});
 document.addEventListener('click',e=>{if(toc0.classList.contains('aperto')&&!toc0.contains(e.target)&&!fab.contains(e.target)) toc0.classList.remove('aperto')});
-// ---- persone di interesse (dati sul server, protetti da codice)
+// ---- casi di studio (dal database, protetti da codice)
 const RK='jv_codice';
 let PERS=[], daPersona=false;
 const rmsg=(t,e)=>{const m=$('#r-msg');m.textContent=t;m.style.color=e?'#b1503a':''};
 function riempi(){const s=$('#r-sel'); s.length=1; PERS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.nome+' · '+p.data.split('-').reverse().join('/');s.appendChild(o)});
-  $('#r-blocca').hidden=true; $('#r-elenco').hidden=false; rmsg('Scegli una persona: i dati si caricano nel modulo e l\'analisi parte da sola.')}
+  $('#r-blocca').hidden=true; $('#r-elenco').hidden=false; rmsg('Scegli un caso: i dati si caricano nel modulo e l\'analisi parte da sola.')}
 async function sblocca(cod,auto){
-  try{const r=await fetch('/api/persone',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codice:cod})}), j=await r.json();
+  try{const r=await fetch('/api/casi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codice:cod,azione:'elenca'})}), j=await r.json();
     if(!r.ok||!j.ok){ if(auto){try{localStorage.removeItem(RK)}catch(_){}} return rmsg(j.errore||'Errore.',1)}
-    PERS=j.persone||[]; try{localStorage.setItem(RK,cod)}catch(_){}
-    try{const rc=await fetch('/api/casi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codice:cod,azione:'elenca'})}), jc=await rc.json();
-      if(rc.ok&&jc.ok) (jc.casi||[]).forEach(c=>{ const o={nome:c.nome,data:c.data_nascita,ora:String(c.ora_nascita||'').slice(0,5),luogo:c.luogo,lat:c.lat,lon:c.lon,tz:c.tz};
-        if(!PERS.some(p=>p.data===o.data&&String(p.ora||'').slice(0,5)===o.ora&&p.nome===o.nome)) PERS.push(o)})}catch(_){}
-    PERS.sort((a,b)=>a.nome.localeCompare(b.nome,'it')); riempi()}catch(_){rmsg('Elenco non raggiungibile: riprova.',1)}}
+    PERS=(j.casi||[]).map(c=>({nome:c.nome,data:c.data_nascita,ora:String(c.ora_nascita||'').slice(0,5),luogo:c.luogo,lat:c.lat,lon:c.lon,tz:c.tz}))
+      .sort((x,y)=>x.nome.localeCompare(y.nome,'it'));
+    try{localStorage.setItem(RK,cod)}catch(_){} riempi()}catch(_){rmsg('Elenco non raggiungibile: riprova.',1)}}
 $('#r-sblocca').onclick=()=>{const c=$('#r-codice').value.trim(); if(c) sblocca(c,false)};
 $('#r-codice').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#r-sblocca').click()}});
 $('#r-esci').onclick=()=>{try{localStorage.removeItem(RK)}catch(_){} PERS=[]; $('#r-codice').value=''; $('#r-blocca').hidden=false; $('#r-elenco').hidden=true; rmsg('Codice dimenticato su questo dispositivo.')};
