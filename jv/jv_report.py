@@ -7,6 +7,7 @@ import jv_lettura as LT
 import jv_docente as LD
 import jv_analisi_docente as AD
 import jv_profilo as PF
+import jv_riscontro as RS
 from jv_analyze import ORDINE, CLASSICI, carta_da_calcolo, vimshottari, ordinale
 
 def cs(n): return f'{n}ª casa'
@@ -58,7 +59,7 @@ def regole_attivate(C, A, calc):
     return out
 
 # ------------------------------------------------------------------ costruzione del documento
-def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta='rashi'):
+def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta='rashi', eventi=None):
     d9m = (carta == 'navamsha')
     calc0 = calc; P0 = calc0['punti']
     if d9m: calc = calc_navamsha(calc0)
@@ -123,14 +124,16 @@ def rapporto(calc, dasha_rif=None, titolo=None, nome=None, nota_extra='', carta=
     # ---------------- verifica delle regole
     rows_v, n_ok, n_ec, n_nv = PF.verifica(C1, A1, PP, C9, A9, list(LD.USATE))
     ap("## 2. Verifica delle regole\n")
-    ap(f"Dopo aver scritto il profilo ricontrollo ogni regola che ho usato, ricalcolando la condizione direttamente dai dati del tema (non dal testo). Risultato: **{n_ok} rispettate**, **{n_ec} con eccezione**, {n_nv} non verificabili in modo numerico. Dove c'è un'eccezione l'ho indicata sotto: il testo del profilo va letto tenendone conto.\n")
+    ap(f"Dopo aver scritto il profilo ricontrollo ogni regola che ho usato, ricalcolando la condizione direttamente dai dati del tema (non dal testo). Risultato: **{n_ok} rispettate**, **{n_ec} con eccezione**, {n_nv} non verificabili in modo numerico. Le regole per me sono indicazioni, non verdetti: ogni rashi è un caso a sé. Dove c'è un'eccezione l'ho indicata sotto e il testo del profilo va letto tenendone conto.\n")
     ap(tab(['Regola', 'Titolo', 'Esito', 'Verifica'], rows_v))
     ec = [r for r in rows_v if r[2].startswith('⚠')]
     if ec:
         ap("**Eccezioni da tenere presenti**\n"); [ap(f"- **{r[0]}** ({r[1]}): {r[3]}.") for r in ec]; ap('')
     pts = pts
+    if eventi:
+        ap("## Riscontro con gli eventi noti\n"); [ap(x + '\n') for x in RS.riscontro(C1, calc0, eventi)]
     ap("## 3. Come leggere questo rapporto\n")
-    ap("Parto dal colpo d'occhio sui fattori principali, li metto in relazione tra loro e ne ricavo un quadro. **Non assegno punteggi.** Le regole del corso (lezioni 11–47) hanno la priorità; il BPHS è secondario. La tabella delle regole usate è nella sezione 10.\n")
+    ap("Parto dal colpo d'occhio sui fattori principali, li metto in relazione tra loro e ne ricavo un quadro. **Non assegno punteggi.** Uso le regole del corso (lezioni 11–47) come indicazioni, con la priorità sul BPHS, che è secondario; ogni rashi resta un caso a sé. La tabella delle regole usate è nella sezione 10.\n")
     M.extend(POS)
     if d9m:
         ap("## Nota sul Navāṃśa\n"); ap("Il Navāṃśa non è la kuṇḍalī: mostra l'essenza nativa e si legge in modo spirituale. Il Rāśi di riferimento è più sotto.\n")

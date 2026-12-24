@@ -6,6 +6,7 @@ from jv_calc import calcola, trova_luogo, geocodifica_online
 from jv_report import rapporto, dati_grafico
 from jv_calc import calc_navamsha
 from jv_analyze import carta_da_calcolo
+from jv_db import eventi_noti
 
 def _risposta(h, code, obj):
     b = json.dumps(obj, ensure_ascii=False).encode('utf-8')
@@ -36,7 +37,7 @@ def esegui(d):
         c = cand[0]; lat, lon, tz, luogo = c['lat'], c['lon'], c['tz'], f"{c['nome']} ({c['paese']})"
     c = calcola(data, ora, lat, lon, tz, ayanamsha=ay, nodo=nodo)
     nome = (d.get('nome') or '').strip()
-    md, A, A9, dasha = rapporto(c, dasha_rif=dt.datetime.utcnow(), carta=carta,
+    md, A, A9, dasha = rapporto(c, dasha_rif=dt.datetime.utcnow(), carta=carta, eventi=eventi_noti(data, ora),
                                 nome=(nome + ' — ' if nome else '') + f"nato il {data} alle {ora}, {luogo}")
     P = c['punti']
     graf = dati_grafico(carta_da_calcolo(calc_navamsha(c) if carta == 'navamsha' else c), 'Navāṃśa (D9)' if carta == 'navamsha' else 'Rāśi (D1)')
